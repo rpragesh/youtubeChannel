@@ -25,6 +25,9 @@ series:
     Villains are powerful and complex, never cartoonish.
 
 tone:
+  narrator: >
+    A warm, mature female storyteller (English: Kokoro af_heart; Hindi:
+    Indic Parler "Divya"), like a grandmother telling the epic at night.
   voice: >
     A cinematic storyteller: warm and dramatic, like a grandparent telling
     an epic by firelight, but with movie pacing. Short sentences in action
@@ -51,8 +54,8 @@ structure:
     en: "The lesson from this episode:"
     hi: "इस भाग की सीख:"
   outro_line:
-    en: "I am your Katha Vachak. The story continues in the next episode."
-    hi: "मैं हूँ आपका कथा वाचक। कथा अगले भाग में जारी रहेगी।"
+    en: "This is The Katha Vachak. The story continues in the next episode."
+    hi: "यह है द कथा वाचक। कथा अगले भाग में जारी रहेगी।"
   every_episode_has:
     - "A hook in the first 15 seconds: a vivid moment or question, not a summary"
     - "One complete story beat with rising tension"
