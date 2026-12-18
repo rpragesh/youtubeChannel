@@ -75,3 +75,19 @@ def test_cost_ledger_prices_claude(settings):
     assert note == ""
     usd, note = llm_cost(load_pricing(settings.config_dir), "anthropic", "unknown-model", 1, 1)
     assert usd == 0 and "no price" in note
+
+
+def test_import_hand_written_draft(settings):
+    w = ScriptWriter(settings, MockLLM())
+    draft = settings.data_dir.parent / "drafts" / "ep001_en.json"
+    script, path = w.import_draft(1, "en", draft, author="test")
+    assert 360 <= script.total_sec <= 600
+    assert script.review_flags == []
+    assert len(script.shorts) == 3
+    ledger = CostLedger.load(path.parent / "costs.json", 1, "en")
+    assert ledger.total_usd == 0 and ledger.entries[0].provider == "manual"
+
+
+def test_build_prompts_for_free_path(settings):
+    system, user = ScriptWriter(settings, MockLLM()).build_prompts(1, "hi")
+    assert "series bible" in system and "Hindi" in user and "Ratnakara" in user

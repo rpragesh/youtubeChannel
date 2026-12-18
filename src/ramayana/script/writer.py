@@ -68,6 +68,39 @@ class ScriptWriter:
         ledger.save(ledger_path)
         return script, path
 
+    # --------------------------------------------------- free / manual path
+    def build_prompts(self, number: int, language: str = "en", target_minutes: float | None = None) -> tuple[str, str]:
+        """The exact system and user prompts the API path would send.
+
+        Paste them into any chat assistant (free) and save its JSON reply as
+        drafts/epNNN_xx.json, then run `ramayana import`.
+        """
+        target_minutes = target_minutes or self.bible["structure"]["target_minutes"]
+        ep = get_episode(self.episodes, number)
+        prev_ep = next((e for e in self.episodes if e.number == number - 1), None)
+        next_ep = next((e for e in self.episodes if e.number == number + 1), None)
+        return system_prompt(self.bible), user_prompt(ep, language, self.characters, prev_ep, next_ep, target_minutes)
+
+    def import_draft(self, number: int, language: str, draft_path: Path, author: str = "manual") -> tuple[EpisodeScript, Path]:
+        """Turn a hand-written (or chat-written) ScriptDraft JSON into script.json at no API cost."""
+        if language not in WORDS_PER_SECOND:
+            raise ValueError(f"Unsupported language '{language}'. Use: {', '.join(WORDS_PER_SECOND)}")
+        ep = get_episode(self.episodes, number)
+        draft = ScriptDraft.model_validate_json(draft_path.read_text(encoding="utf-8"))
+        script = self.assemble(ep, language, draft)
+        out_dir = self.s.episode_dir(number, language)
+        ledger_path = out_dir / "costs.json"
+        ledger = CostLedger.load(ledger_path, number, language)
+        ledger.entries.append(
+            CostEntry(step="script", kind="llm", provider="manual", model=author, usage={}, cost_usd=0.0, note=f"imported {draft_path.name}")
+        )
+        script.generated_by = {"provider": "manual", "model": author, "draft": str(draft_path.name), "cost_usd_so_far": ledger.total_usd}
+        out_dir.mkdir(parents=True, exist_ok=True)
+        path = out_dir / "script.json"
+        path.write_text(script.model_dump_json(indent=2), encoding="utf-8")
+        ledger.save(ledger_path)
+        return script, path
+
     # ------------------------------------------------------------ internals
     def _record(self, ledger: CostLedger, usage: LLMUsage, note: str) -> None:
         usd, warn = llm_cost(self.pricing, usage.provider, usage.model, usage.input_tokens, usage.output_tokens)
