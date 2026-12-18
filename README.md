@@ -87,6 +87,13 @@ brew install ffmpeg uv
 uv tool install mflux          # then open a NEW Terminal window
 ```
 
+The first image downloads the Z-Image model from Hugging Face (several GB),
+so it takes a while before anything appears. The pipeline turns off
+Hugging Face's "xet" downloader for mflux (`HF_HUB_DISABLE_XET=1`) because it
+can fail with `CAS Client Error ... error decoding response body`, and it
+retries a failed download once. If the download still fails, run the same
+command again: finished parts are kept.
+
 Make a whole episode after the script (voice, images, motion, preview):
 
 ```bash

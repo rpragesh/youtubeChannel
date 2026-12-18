@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import shutil
 import struct
 import subprocess
@@ -16,11 +17,37 @@ from pathlib import Path
 
 from .base import ImageProvider, MediaUsage, ProviderError
 
+# Signs that the Hugging Face model download (not the image itself) failed.
+_DOWNLOAD_ERRORS = (
+    "CAS Client Error", "File reconstruction error", "error decoding response body",
+    "ConnectionError", "ConnectTimeout", "ReadTimeout", "IncompleteRead",
+    "Connection reset", "HTTPSConnectionPool", "LocalEntryNotFoundError",
+)
+
+
+def _hf_env() -> dict:
+    """Environment for the mflux subprocess.
+
+    hf_xet (Hugging Face's newer chunked downloader) sometimes fails on large
+    model files with "CAS Client Error ... error decoding response body".
+    The classic HTTP downloader is slower to start but reliable, so we use it
+    unless the user set HF_HUB_DISABLE_XET themselves (e.g. to 0 in .env).
+    """
+    env = dict(os.environ)
+    env.setdefault("HF_HUB_DISABLE_XET", "1")
+    return env
+
+
+def _is_download_error(text: str) -> bool:
+    return any(sig in text for sig in _DOWNLOAD_ERRORS)
+
 
 class MfluxZImage(ImageProvider):
     name = "mflux_zimage"
     model = "z-image-turbo"
     command = "mflux-generate-z-image-turbo"
+
+    retries = 1  # extra attempts after a failed model download
 
     def __init__(self, quantize: str = "4", steps: int = 8, low_ram: bool = False, extra_args: str = ""):
         exe = shutil.which(self.command)
@@ -46,10 +73,24 @@ class MfluxZImage(ImageProvider):
         if self.low_ram:
             cmd.append("--low-ram")
         cmd += self.extra_args
-        proc = subprocess.run(cmd, capture_output=True, text=True)
-        if proc.returncode != 0 or not out_path.exists():
-            tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-8:])
-            raise ProviderError(f"mflux failed for {out_path.name}:\n{tail}")
+        for attempt in range(self.retries + 1):
+            proc = subprocess.run(cmd, capture_output=True, text=True, env=_hf_env())
+            if proc.returncode == 0 and out_path.exists():
+                break
+            output = (proc.stderr or "") + (proc.stdout or "")
+            tail = "\n".join(output.strip().splitlines()[-8:])
+            if not _is_download_error(output):
+                raise ProviderError(f"mflux failed for {out_path.name}:\n{tail}")
+            if attempt < self.retries:
+                print("    model download was interrupted; retrying once (finished parts are kept) ...", flush=True)
+                continue
+            raise ProviderError(
+                f"mflux could not download the Z-Image model from Hugging Face for {out_path.name}.\n"
+                "This is a network/download problem, not a problem with your setup.\n"
+                "Check your internet connection and run the same command again: the parts\n"
+                "already downloaded are kept, so it picks up where it stopped.\n"
+                f"Last error:\n{tail}"
+            )
         return MediaUsage(self.name, self.model, units=1, unit_name="images")
 
 
