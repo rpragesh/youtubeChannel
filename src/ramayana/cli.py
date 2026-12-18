@@ -135,6 +135,57 @@ def cmd_voice_samples(args, s: Settings) -> int:
     return 0
 
 
+def _parse_redo(text: str | None) -> set[int]:
+    return {int(x) for x in text.replace(" ", "").split(",") if x} if text else set()
+
+
+def cmd_images(args, s: Settings) -> int:
+    from .providers import get_image
+    from .visuals import make_images
+
+    provider = get_image(s, args.provider)
+    print(f"Images for episode {args.number} ({args.lang}) with {provider.name}/{provider.model} ...")
+    script = make_images(s, provider, args.number, args.lang, redo=_parse_redo(args.redo))
+    print(f"Done: {len({x.image_file for x in script.segments})} images in {s.episode_dir(args.number, args.lang) / 'images'}")
+    return 0
+
+
+def cmd_motion(args, s: Settings) -> int:
+    from .visuals import make_clips
+
+    print(f"Pan/zoom clips for episode {args.number} ({args.lang}) ...")
+    make_clips(s, args.number, args.lang)
+    print(f"Done: {s.episode_dir(args.number, args.lang) / 'clips'}")
+    return 0
+
+
+def cmd_preview(args, s: Settings) -> int:
+    from .visuals import make_preview
+
+    out = make_preview(s, args.number, args.lang)
+    print(f"Preview: {out}")
+    return 0
+
+
+def cmd_make(args, s: Settings) -> int:
+    """Everything after the script, in order: voice, images, motion, preview."""
+    from .providers import get_image, get_tts
+    from .visuals import make_clips, make_images, make_preview
+    from .voice import narrate
+
+    n, lang = args.number, args.lang
+    print(f"[1/4] Voice ...")
+    narrate(s, get_tts(s, lang), n, lang)
+    print(f"[2/4] Images (the slow part) ...")
+    make_images(s, get_image(s), n, lang, redo=_parse_redo(args.redo))
+    print(f"[3/4] Pan/zoom clips ...")
+    make_clips(s, n, lang)
+    print(f"[4/4] Preview video ...")
+    out = make_preview(s, n, lang)
+    print(f"Done! Watch: {out}")
+    return 0
+
+
 def cmd_costs(args, s: Settings) -> int:
     path = s.episode_dir(args.number, args.lang) / "costs.json"
     if not path.exists():
@@ -200,6 +251,29 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Comma-separated voices (for indic_parler: speaker descriptions)")
     vs.set_defaults(func=cmd_voice_samples)
 
+    im2 = sub.add_parser("images", help="Generate one still image per segment (free, local)")
+    im2.add_argument("number", type=int)
+    im2.add_argument("--lang", choices=["en", "hi"], default="en")
+    im2.add_argument("--provider", help="Override IMAGE_PROVIDER (mflux_zimage | mock)")
+    im2.add_argument("--redo", help="Re-roll these segment numbers with a new seed, e.g. --redo 5,7")
+    im2.set_defaults(func=cmd_images)
+
+    mo = sub.add_parser("motion", help="Turn each image into a pan/zoom clip (ffmpeg)")
+    mo.add_argument("number", type=int)
+    mo.add_argument("--lang", choices=["en", "hi"], default="en")
+    mo.set_defaults(func=cmd_motion)
+
+    pv = sub.add_parser("preview", help="Join clips + narration into a rough-cut preview.mp4")
+    pv.add_argument("number", type=int)
+    pv.add_argument("--lang", choices=["en", "hi"], default="en")
+    pv.set_defaults(func=cmd_preview)
+
+    mk = sub.add_parser("make", help="Voice + images + motion + preview in one go")
+    mk.add_argument("number", type=int)
+    mk.add_argument("--lang", choices=["en", "hi"], default="en")
+    mk.add_argument("--redo", help="Re-roll these segment images, e.g. --redo 5,7")
+    mk.set_defaults(func=cmd_make)
+
     c = sub.add_parser("costs", help="Show the cost ledger for an episode")
     c.add_argument("number", type=int)
     c.add_argument("--lang", choices=["en", "hi"], default="en")
@@ -211,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args, Settings.from_env())
-    except (ProviderError, KeyError, ValueError, FileNotFoundError) as e:
+    except (ProviderError, KeyError, ValueError, FileNotFoundError, RuntimeError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 2
 

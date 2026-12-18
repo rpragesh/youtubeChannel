@@ -73,7 +73,7 @@ class ImageProvider(ABC):
 
     @abstractmethod
     def generate(
-        self, *, prompt: str, negative_prompt: str, out_path: Path, width: int, height: int
+        self, *, prompt: str, negative_prompt: str, out_path: Path, width: int, height: int, seed: int = 0
     ) -> MediaUsage: ...
 
 

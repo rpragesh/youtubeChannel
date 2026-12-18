@@ -1,0 +1,76 @@
+"""Image engines behind the ImageProvider interface.
+
+  mflux_zimage  Z-Image Turbo via mflux (Apple Silicon, free, Apache 2.0).
+                Install once: brew install uv && uv tool install mflux
+  mock          Flat-colour placeholder PNGs, for tests and dry runs.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import shutil
+import struct
+import subprocess
+import zlib
+from pathlib import Path
+
+from .base import ImageProvider, MediaUsage, ProviderError
+
+
+class MfluxZImage(ImageProvider):
+    name = "mflux_zimage"
+    model = "z-image-turbo"
+    command = "mflux-generate-z-image-turbo"
+
+    def __init__(self, quantize: str = "4", steps: int = 8, low_ram: bool = False, extra_args: str = ""):
+        exe = shutil.which(self.command)
+        if not exe:
+            raise ProviderError(
+                f"'{self.command}' not found. Install mflux once with:\n"
+                "  brew install uv && uv tool install mflux\n"
+                "then open a new Terminal window."
+            )
+        self.exe = exe
+        self.quantize = str(quantize)
+        self.steps = steps
+        self.low_ram = low_ram
+        self.extra_args = extra_args.split()
+
+    def generate(self, *, prompt, negative_prompt, out_path: Path, width: int, height: int, seed: int = 0) -> MediaUsage:
+        # Z-Image Turbo ignores negative prompts (no CFG); the style prompt already says "no text".
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [
+            self.exe, "--prompt", prompt, "--width", str(width), "--height", str(height),
+            "--seed", str(seed), "--steps", str(self.steps), "-q", self.quantize, "--output", str(out_path),
+        ]
+        if self.low_ram:
+            cmd.append("--low-ram")
+        cmd += self.extra_args
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0 or not out_path.exists():
+            tail = "\n".join((proc.stderr or proc.stdout).strip().splitlines()[-8:])
+            raise ProviderError(f"mflux failed for {out_path.name}:\n{tail}")
+        return MediaUsage(self.name, self.model, units=1, unit_name="images")
+
+
+class MockImage(ImageProvider):
+    name = "mock"
+    model = "mock"
+
+    def generate(self, *, prompt, negative_prompt, out_path: Path, width: int, height: int, seed: int = 0) -> MediaUsage:
+        h = hashlib.sha1(f"{prompt}{seed}".encode()).digest()
+        write_png(out_path, width, height, (h[0], h[1], h[2]))
+        return MediaUsage(self.name, self.model, units=1, unit_name="images")
+
+
+def write_png(path: Path, width: int, height: int, rgb: tuple[int, int, int]) -> None:
+    """Minimal solid-colour PNG writer (stdlib only)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    row = b"\x00" + bytes(rgb) * width
+    raw = zlib.compress(row * height, 9)
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", raw) + chunk(b"IEND", b""))

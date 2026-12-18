@@ -40,6 +40,11 @@ class Settings:
     config_dir: Path
     data_dir: Path
     tts_speed: float = 0.95
+    image_provider: str = "mflux_zimage"
+    image_quantize: str = "4"
+    image_steps: int = 8
+    image_low_ram: bool = True
+    image_extra_args: str = ""
 
     def tts_provider(self, language: str) -> str:
         return os.getenv(f"TTS_PROVIDER_{language.upper()}", DEFAULT_TTS[language][0])
@@ -63,6 +68,11 @@ class Settings:
             config_dir=PROJECT_ROOT / "config",
             data_dir=PROJECT_ROOT / "data",
             tts_speed=float(os.getenv("TTS_SPEED", "0.95")),
+            image_provider=os.getenv("IMAGE_PROVIDER", "mflux_zimage"),
+            image_quantize=os.getenv("IMAGE_QUANTIZE", "4"),
+            image_steps=int(os.getenv("IMAGE_STEPS", "8")),
+            image_low_ram=os.getenv("IMAGE_LOW_RAM", "true").lower() in ("1", "true", "yes"),
+            image_extra_args=os.getenv("IMAGE_EXTRA_ARGS", ""),
         )
 
     def episode_dir(self, number: int, language: str) -> Path:
