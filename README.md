@@ -87,8 +87,9 @@ brew install ffmpeg uv
 uv tool install mflux          # then open a NEW Terminal window
 ```
 
-The first image downloads the Z-Image model from Hugging Face (several GB),
-so it takes a while before anything appears. The pipeline turns off
+The first image downloads the 4-bit Z-Image model from Hugging Face (a few GB;
+about 20-40 minutes on a typical home connection). mflux's own download and
+step progress bars are shown, so you can see it moving. The pipeline turns off
 Hugging Face's "xet" downloader for mflux (`HF_HUB_DISABLE_XET=1`) because it
 can fail with `CAS Client Error ... error decoding response body`, and it
 retries a failed download once. If the download still fails, run the same
