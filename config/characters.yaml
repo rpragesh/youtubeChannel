@@ -1,0 +1,267 @@
+# Character reference sheet.
+#
+# `look` is pasted into every image prompt that features the character, so
+# the same words produce the same look in every episode. Change a look only
+# between seasons. Once the image step exists, add `reference_image:` paths
+# here for image models that accept reference pictures.
+#
+# Main characters have detailed, fixed descriptions. Minor characters have a
+# one-line look; expand one when it starts appearing in several episodes.
+# Avoid copying the look of any TV serial, film or comic.
+
+main:
+  rama:
+    name: Rama
+    name_hi: राम
+    look: >
+      young prince with dark blue-grey (shyama) skin, calm almond eyes, long
+      black hair tied in a topknot with a thin gold band, slim strong build,
+      yellow silk dhoti, gold armlets and a single pearl necklace, carrying
+      the great bow Kodanda and a quiver on his back. In exile: bark-cloth
+      garments, matted hair in a crown-like knot, same bow.
+  sita:
+    name: Sita
+    name_hi: सीता
+    look: >
+      young woman with warm golden-brown skin, large dark eyes, long black
+      hair in a single braid with jasmine, red-and-gold silk sari, gold
+      earrings, a small red bindi, the chudamani jewel in her hair. In
+      exile: simple saffron cloth with Anasuya's unfading ornaments. In
+      Lanka: pale, thin, one faded yellow garment, hair unbraided.
+  lakshmana:
+    name: Lakshmana
+    name_hi: लक्ष्मण
+    look: >
+      young prince with fair golden skin, sharp alert eyes, a slightly
+      fiercer face than Rama, hair in a topknot, saffron-orange dhoti, gold
+      armlets, bow always in hand. In exile: bark-cloth and matted hair.
+  bharata:
+    name: Bharata
+    name_hi: भरत
+    look: >
+      young prince resembling Rama with dark skin, gentle sorrowful face,
+      after the exile always in bark-cloth and matted hair like a hermit,
+      carrying Rama's wooden sandals with great care.
+  shatrughna:
+    name: Shatrughna
+    name_hi: शत्रुघ्न
+    look: >
+      young prince with fair skin resembling Lakshmana, quiet steady face,
+      white-and-gold dhoti, sword at his side.
+  hanuman:
+    name: Hanuman
+    name_hi: हनुमान
+    look: >
+      mighty vanara with a reddish-golden face, kind wise eyes, golden fur,
+      a long curling tail, muscular build, red loincloth, sacred thread
+      across his chest, gold earrings and a jewelled armband, sometimes
+      carrying a golden mace (gada). Shown with reverence: noble, never
+      comic.
+  ravana:
+    name: Ravana
+    name_hi: रावण
+    look: >
+      towering powerful king with dark bronze skin, ten crowned heads (shown
+      as one head with nine fainter heads behind it in calm scenes), thick
+      moustache, piercing eyes, black-and-crimson royal robes, heavy gold
+      jewellery, twenty arms only in battle. Regal and learned, never a
+      cartoon monster.
+  dasharatha:
+    name: Dasharatha
+    name_hi: दशरथ
+    look: >
+      ageing king with fair skin, white beard and white hair under a tall
+      gold crown, white-and-gold royal robes, kind tired eyes.
+  kausalya:
+    name: Kausalya
+    name_hi: कौशल्या
+    look: >
+      elder queen with dark skin, serene face, white-and-gold sari, simple
+      gold ornaments.
+  kaikeyi:
+    name: Kaikeyi
+    name_hi: कैकेयी
+    look: >
+      striking younger queen with fair skin, proud features, deep green
+      sari with heavy gold ornaments.
+  sumitra:
+    name: Sumitra
+    name_hi: सुमित्रा
+    look: >
+      gentle middle queen with wheat-brown skin, pale blue sari, few
+      ornaments.
+  vishwamitra:
+    name: Vishwamitra
+    name_hi: विश्वामित्र
+    look: >
+      tall fiery sage with long white beard and matted hair, intense eyes,
+      saffron robes, rudraksha beads, a kamandalu, still a warrior's build.
+  vasishtha:
+    name: Vasishtha
+    name_hi: वसिष्ठ
+    look: >
+      serene elderly royal priest with a long flowing white beard, white
+      robes, holy ash markings on forehead.
+  valmiki:
+    name: Valmiki
+    name_hi: वाल्मीकि
+    look: >
+      elderly sage-poet with a long grey beard, matted hair, simple white
+      robes, sitting by a river with palm-leaf manuscripts and a stylus.
+  janaka:
+    name: Janaka
+    name_hi: जनक
+    look: >
+      wise king-sage with grey beard, gold crown, cream-and-gold robes,
+      calm philosopher's face.
+  sugriva:
+    name: Sugriva
+    name_hi: सुग्रीव
+    look: >
+      vanara king with golden-brown fur, slightly anxious face, gold crown
+      once crowned, red-and-gold garments.
+  vali:
+    name: Vali
+    name_hi: बालि
+    look: >
+      massive vanara king with shining golden fur, a gold necklace of
+      Indra, proud fierce face, broad chest.
+  angada:
+    name: Angada
+    name_hi: अंगद
+    look: >
+      young vanara prince with golden fur like his father Vali, bold eyes,
+      gold armbands.
+  jambavan:
+    name: Jambavan
+    name_hi: जाम्बवान
+    look: >
+      ancient wise king of bears with dark grey-black fur, white muzzle,
+      gold ornaments, leaning on a staff.
+  jatayu:
+    name: Jatayu
+    name_hi: जटायु
+    look: >
+      enormous ancient vulture with dark brown and gold feathers, a white
+      ruff, noble eyes, wings spanning the sky.
+  vibhishana:
+    name: Vibhishana
+    name_hi: विभीषण
+    look: >
+      dignified rakshasa nobleman with dark skin, calm devout face, white
+      and blue robes, a simple crown, a sacred thread.
+  kumbhakarna:
+    name: Kumbhakarna
+    name_hi: कुंभकर्ण
+    look: >
+      colossal giant rakshasa with dark skin, wild hair, huge ears, heavy
+      jaw, bronze armour and a giant iron spear; sleepy but terrifying.
+  indrajit:
+    name: Indrajit (Meghanada)
+    name_hi: इंद्रजीत (मेघनाद)
+    look: >
+      handsome young rakshasa prince with dark skin, sharp features, black
+      and violet armour, a chariot hidden in storm clouds, glowing bow.
+  mandodari:
+    name: Mandodari
+    name_hi: मंदोदरी
+    look: >
+      graceful queen of Lanka with dark skin, sorrowful wise face, deep blue
+      and gold sari, crown of pearls.
+  shurpanakha:
+    name: Shurpanakha
+    name_hi: शूर्पणखा
+    look: >
+      rakshasi with dark skin, long nails, wild black hair, magenta and black
+      garments, glittering ornaments; can take a beautiful disguised form.
+  maricha:
+    name: Maricha
+    name_hi: मारीच
+    look: >
+      gaunt rakshasa turned ascetic, dark skin, matted hair, deerskin
+      garment; as the golden deer: a deer of gold with silver spots and
+      jewelled horns.
+  trijata:
+    name: Trijata
+    name_hi: त्रिजटा
+    look: >
+      old rakshasi with grey hair in three locks, kind wrinkled face, simple
+      dark garments.
+  vanaras:
+    name: The vanara army
+    name_hi: वानर सेना
+    look: >
+      a vast army of monkeys and bears of many fur colours, carrying trees
+      and boulders as weapons.
+
+minor:
+  agastya: { name: Agastya, look: "short powerful sage, long white beard, glowing face, saffron robes, kamandalu" }
+  agni: { name: Agni, look: "god of fire, red-gold skin, flames for hair, two faces, riding a ram" }
+  ahalya: { name: Ahalya, look: "radiant woman ascetic in white, serene face, glowing aura" }
+  akampana: { name: Akampana, look: "battle-scarred rakshasa warrior in dented armour" }
+  akshaya_kumara: { name: Akshaya Kumara, look: "teenage rakshasa prince in gold armour on a chariot" }
+  anasuya: { name: Anasuya, look: "elderly holy woman with white hair, white robes, kind face" }
+  anjana: { name: Anjana, look: "vanara mother with soft golden fur, gentle face, simple ornaments" }
+  atikaya: { name: Atikaya, look: "giant rakshasa prince in heavy armour on a great chariot" }
+  atri: { name: Atri, look: "ancient sage with white beard in a forest ashram" }
+  bhadra: { name: Bhadra, look: "court companion of Rama in simple courtly clothes, hesitant face" }
+  bhagiratha: { name: Bhagiratha, look: "ascetic king in penance, thin, arms raised, crown set aside" }
+  bharadwaja: { name: Bharadwaja, look: "elderly sage at the river confluence, white beard, saffron robes" }
+  bhumi: { name: Bhumi Devi, look: "earth goddess rising on a golden throne from the ground, green sari, flowers" }
+  brahma: { name: Brahma, look: "four-faced creator god on a lotus, golden skin, white beard, holding the Vedas" }
+  durvasa: { name: Durvasa, look: "fierce ascetic sage with blazing eyes and matted hair" }
+  dushana: { name: Dushana, look: "rakshasa general in black armour" }
+  ganga: { name: Ganga, look: "river goddess as a cascade of light and water from the heavens" }
+  garuda: { name: Garuda, look: "giant golden eagle-man with vast wings, radiant" }
+  gautama: { name: Gautama, look: "stern elderly sage with white beard" }
+  guha: { name: Guha, look: "forest king of the Nishadas, dark skin, strong build, simple tribal ornaments, bow" }
+  indra: { name: Indra, look: "king of the gods, golden armour, thunderbolt (vajra), white elephant Airavata" }
+  jabali: { name: Jabali, look: "learned priest with sharp questioning face, white robes" }
+  kabandha: { name: Kabandha, look: "monstrous headless giant with a mouth in its belly and long arms" }
+  kala: { name: Kala (Time), look: "calm ascetic figure in grey robes with an otherworldly stillness" }
+  kartavirya_arjuna: { name: Kartavirya Arjuna, look: "thousand-armed king of the Haihayas, golden crown" }
+  khara: { name: Khara, look: "rakshasa warlord in bronze armour on a war chariot" }
+  kubera: { name: Kubera, look: "plump god of wealth, golden skin, jewelled crown, holding a money pot" }
+  kusha: { name: Kusha, look: "boy ascetic, twin of Lava, resembling young Rama, holding a veena" }
+  lankini: { name: Lankini, look: "towering guardian spirit of Lanka at the city gate, fierce face" }
+  lava: { name: Lava, look: "boy ascetic, twin of Kusha, resembling young Rama, singing" }
+  lavanasura: { name: Lavana, look: "rakshasa king of Madhuvana with a trident" }
+  mainaka: { name: Mainaka, look: "golden mountain rising from the ocean, with a human form on its peak" }
+  matali: { name: Matali, look: "Indra's charioteer, white-and-gold attire, guiding a celestial chariot" }
+  mayavi: { name: Mayavi, look: "shadowy demon at the mouth of a dark cave" }
+  manthara: { name: Manthara, look: "elderly palace maid with a sharp, scheming expression, plain garments" }
+  nala: { name: Nala, look: "vanara engineer, son of Vishwakarma, directing builders" }
+  nandi: { name: Nandi, look: "Shiva's attendant with a bull-like face, guarding Kailasa" }
+  narada: { name: Narada, look: "wandering celestial sage with a veena, white beard, saffron robes" }
+  nila: { name: Nila, look: "vanara army commander, dark fur, fierce" }
+  parashurama: { name: Parashurama, look: "towering warrior-sage with matted hair, axe on shoulder, bow in hand, blazing eyes" }
+  prahasta: { name: Prahasta, look: "Ravana's chief commander in heavy gold armour" }
+  rishyashringa: { name: Rishyashringa, look: "young ascetic with a small horn on his forehead, innocent face" }
+  ruma: { name: Ruma, look: "vanara queen, wife of Sugriva" }
+  sampati: { name: Sampati, look: "old wingless vulture on a cliff, elder brother of Jatayu" }
+  samudra: { name: Samudra, look: "ocean god rising from waves, blue-green skin, pearls and coral" }
+  sarama: { name: Sarama, look: "kind rakshasi noblewoman, wife of Vibhishana" }
+  sarana: { name: Sarana, look: "rakshasa spy disguised as a vanara" }
+  shabari: { name: Shabari, look: "elderly tribal woman ascetic, white hair, simple garments, holding fruits" }
+  shambuka: { name: Shambuka, look: "ascetic in penance, hanging upside-down from a tree" }
+  sharabhanga: { name: Sharabhanga, look: "aged sage before a sacred fire" }
+  shatananda: { name: Shatananda, look: "Janaka's royal priest, son of Ahalya, white robes" }
+  shiva: { name: Shiva, look: "ash-smeared ascetic god with blue throat, matted hair with the crescent moon, trident, on Kailasa" }
+  shuka: { name: Shuka, look: "rakshasa spy disguised as a vanara" }
+  simhika: { name: Simhika, look: "sea demoness rising from the waves who seizes shadows" }
+  subahu: { name: Subahu, look: "rakshasa raider attacking a sacrifice" }
+  sumantra: { name: Sumantra, look: "loyal elderly charioteer and minister, white turban" }
+  surasa: { name: Surasa, look: "mother of serpents as a giant sea serpent with a vast open mouth" }
+  sushena: { name: Sushena, look: "elderly vanara physician with herbs" }
+  sutikshna: { name: Sutikshna, look: "devout forest sage, disciple of Agastya" }
+  swayamprabha: { name: Swayamprabha, look: "radiant ascetic woman in an enchanted golden cave" }
+  tara: { name: Tara, look: "wise vanara queen, graceful, golden-brown fur, gold ornaments" }
+  tataka: { name: Tataka, look: "giant fearsome demoness in a ruined dark forest" }
+  trishira: { name: Trishira, look: "three-headed rakshasa warrior" }
+  urmila: { name: Urmila, look: "young princess of Mithila, Sita's sister, rose-pink sari" }
+  vayu: { name: Vayu, look: "wind god in flowing white, hair and garments always moving" }
+  vedavati: { name: Vedavati, look: "young woman ascetic in white, deerskin, deep resolve" }
+  vidyujjihva: { name: Vidyujjihva, look: "rakshasa sorcerer conjuring illusions" }
+  viradha: { name: Viradha, look: "huge forest monster in a tiger skin, carrying a spear" }
+  vishnu: { name: Vishnu, look: "blue-skinned god on the cosmic serpent, four arms holding conch, discus, mace and lotus" }
+  young_ascetic: { name: The young ascetic, look: "boy ascetic filling a water pot at a dark river" }

@@ -1,0 +1,1376 @@
+# Master episode list: pipeline step 1.
+#
+# Hand-curated from the Valmiki Ramayana, in story order across the seven
+# Kandas. Each entry is one complete story beat for a 6-10 minute episode.
+# The script writer reads one entry at a time, so make edits here.
+#
+# Fields
+#   number      episode number (unique, in order)
+#   kanda       bala | ayodhya | aranya | kishkindha | sundara | yuddha | uttara
+#   title       English title;  title_hi: Hindi title
+#   beat        what happens in this episode (the writer must cover this, no more)
+#   characters  ids from config/characters.yaml
+#   hook        the opening moment that grabs the viewer
+#   ending      cliffhanger | reflection
+#   notes       where popular retellings differ from Valmiki (optional)
+#   review      why this episode needs extra care before publishing (optional)
+#
+# Sarga (chapter) references are deliberately left out: verify against a
+# critical edition before adding them, since numbering differs by edition.
+
+episodes:
+
+# ---------------------------------------------------------------- BALA KANDA
+- number: 1
+  kanda: bala
+  title: "The Question That Began an Epic"
+  title_hi: "वह प्रश्न जिससे महाकाव्य जन्मा"
+  beat: >
+    Valmiki asks the sage Narada whether any man alive is truly virtuous,
+    brave and true to his word. Narada names Rama of Ayodhya and tells his
+    story in brief. At the river Tamasa, Valmiki sees a hunter kill one of
+    a pair of krauncha birds; his grief bursts out as a verse, the first
+    shloka. Brahma appears and asks him to tell Rama's whole story in that
+    metre.
+  characters: [valmiki, narada, brahma]
+  hook: "A bird falls from the sky, and a sage's grief becomes the world's first poem."
+  ending: reflection
+
+- number: 2
+  kanda: bala
+  title: "The King Without an Heir"
+  title_hi: "निःसंतान राजा"
+  beat: >
+    Ayodhya at its height under King Dasharatha, who has everything except
+    a son. On Sumantra's advice he invites the sage Rishyashringa, whose
+    presence brings rain wherever he goes, to lead the great sacrifices
+    (the Ashvamedha and the Putrakameshti) for an heir.
+  characters: [dasharatha, sumantra, vasishtha, rishyashringa, kausalya, kaikeyi, sumitra]
+  hook: "The richest king on earth kneels before the gods for the one thing gold cannot buy."
+  ending: cliffhanger
+
+- number: 3
+  kanda: bala
+  title: "Born to Defeat the Undefeatable"
+  title_hi: "अजेय को हराने के लिए जन्म"
+  beat: >
+    The gods complain to Brahma about Ravana, whose boon protects him from
+    gods, demons and every other being except humans, whom he scorned to
+    name. Vishnu agrees to be born as a man. A radiant being rises from the
+    sacrificial fire with divine payasam; Dasharatha shares it among his
+    queens. Rama, Bharata, Lakshmana and Shatrughna are born.
+  characters: [brahma, vishnu, ravana, dasharatha, kausalya, kaikeyi, sumitra]
+  hook: "A demon king asked to be immortal against every creature, except one he thought too weak to matter."
+  ending: reflection
+
+- number: 4
+  kanda: bala
+  title: "The Sage Who Came for Rama"
+  title_hi: "राम को माँगने आए ऋषि"
+  beat: >
+    The four princes grow up inseparable: Lakshmana always beside Rama,
+    Shatrughna beside Bharata. The fiery sage Vishwamitra arrives and asks
+    Dasharatha to send young Rama to protect his sacrifice from demons.
+    Dasharatha refuses in terror and offers his whole army instead.
+    Vishwamitra's anger rises; Vasishtha persuades the king to let Rama go.
+  characters: [rama, lakshmana, bharata, shatrughna, dasharatha, vishwamitra, vasishtha]
+  hook: "A king who once promised a sage anything is asked for the one thing he cannot give: his son."
+  ending: cliffhanger
+
+- number: 5
+  kanda: bala
+  title: "Tataka of the Dark Forest"
+  title_hi: "ताड़का वन"
+  beat: >
+    On the road Vishwamitra teaches Rama the mantras Bala and Atibala, which
+    banish hunger and fatigue. They reach a forest ravaged by the demoness
+    Tataka. Rama hesitates to strike a woman; Vishwamitra explains that
+    protecting the innocent is his duty. Rama faces Tataka and ends her
+    reign of terror. The pleased sage grants him celestial weapons.
+  characters: [rama, lakshmana, vishwamitra, tataka]
+  hook: "The first enemy the young prince ever faced was one he did not want to fight."
+  ending: reflection
+
+- number: 6
+  kanda: bala
+  title: "Guarding the Sacred Fire"
+  title_hi: "यज्ञ की रक्षा"
+  beat: >
+    For six days and nights Rama and Lakshmana guard Vishwamitra's
+    sacrifice. On the last day Maricha and Subahu attack. Rama's arrow
+    hurls Maricha hundreds of miles into the ocean, alive, and Subahu is
+    slain. The sacrifice is completed. Plant the seed: Maricha survives and
+    never forgets that arrow.
+  characters: [rama, lakshmana, vishwamitra, maricha, subahu]
+  hook: "Six nights without sleep, and the attack comes on the very last one."
+  ending: cliffhanger
+  notes: "Maricha returns as the golden deer in the Aranya Kanda; foreshadow it."
+
+- number: 7
+  kanda: bala
+  title: "The River That Fell From Heaven"
+  title_hi: "स्वर्ग से उतरी गंगा"
+  beat: >
+    On the way to Mithila, Vishwamitra tells the princes how the Ganga came
+    to earth: King Sagara's sixty thousand sons burnt to ash by the sage
+    Kapila, and generations later Bhagiratha's penance that brought the
+    river down from heaven, with Shiva catching her fall in his matted
+    hair so the earth would not shatter.
+  characters: [rama, lakshmana, vishwamitra, bhagiratha, shiva, ganga]
+  hook: "A river so powerful that if she fell straight to earth, she would have split it in two."
+  ending: reflection
+
+- number: 8
+  kanda: bala
+  title: "Ahalya"
+  title_hi: "अहल्या"
+  beat: >
+    Near Mithila they find an abandoned ashram. Vishwamitra tells the story
+    of Ahalya, wife of the sage Gautama, cursed after Indra deceived her,
+    and who has lived unseen in penance for ages. When Rama enters the
+    ashram, she is freed and seen again in her radiance; Rama and
+    Lakshmana touch her feet in respect, and Gautama returns to her.
+  characters: [rama, lakshmana, vishwamitra, ahalya, gautama, indra]
+  hook: "For thousands of years no one had seen her, until a young prince walked through the gate."
+  ending: reflection
+  notes: >
+    In Valmiki, Ahalya lives invisible, fasting, not turned to stone, and
+    Rama honours her rather than reviving her with his foot. The stone
+    version is from later retellings (including Ramcharitmanas). Mention
+    this gently because viewers will expect the stone.
+  review: "Handle Indra's deception without sensational detail."
+
+- number: 9
+  kanda: bala
+  title: "From King to Brahmarshi"
+  title_hi: "राजा से ब्रह्मर्षि"
+  beat: >
+    In Mithila, Janaka's priest Shatananda tells Rama who Vishwamitra really
+    is: once King Kaushika, who tried to seize Vasishtha's wish-granting cow,
+    was humbled by a Brahmin's spiritual power, and spent ages in fierce
+    penance, falling to anger and desire again and again, until he became a
+    Brahmarshi, acknowledged by Vasishtha himself.
+  characters: [vishwamitra, vasishtha, shatananda, rama, janaka]
+  hook: "The sage who walked beside Rama was once a king who lost a war against a single cow."
+  ending: reflection
+
+- number: 10
+  kanda: bala
+  title: "The Bow No One Could Lift"
+  title_hi: "शिव धनुष"
+  beat: >
+    Janaka tells how he found Sita in a furrow while ploughing the earth,
+    and of Shiva's great bow: he will give her only to the man who can
+    string it. Kings have failed for years. The bow is wheeled in on an
+    eight-wheeled cart pulled by hundreds of men. Rama lifts it, strings it,
+    and it breaks with a sound like thunder.
+  characters: [rama, lakshmana, vishwamitra, janaka, sita]
+  hook: "Hundreds of men strained to drag it in. One prince lifted it like a flower."
+  ending: cliffhanger
+  notes: >
+    In Valmiki this is Janaka's standing condition, shown to Rama privately
+    in the court, not a crowded swayamvara with rival kings watching; that
+    staging comes from later retellings.
+
+- number: 11
+  kanda: bala
+  title: "Four Weddings in Mithila"
+  title_hi: "मिथिला में चार विवाह"
+  beat: >
+    Messengers ride to Ayodhya. Dasharatha arrives with Bharata and
+    Shatrughna. Vasishtha and Shatananda recite the two royal lineages.
+    Rama marries Sita, Lakshmana marries Urmila, and Bharata and Shatrughna
+    marry Mandavi and Shrutakirti. Janaka's words as he gives Sita's hand.
+  characters: [rama, sita, lakshmana, urmila, bharata, shatrughna, dasharatha, janaka, vasishtha]
+  hook: "One broken bow, and two great kingdoms became one family in a single day."
+  ending: cliffhanger
+
+- number: 12
+  kanda: bala
+  title: "The Warrior Who Hated Kings"
+  title_hi: "परशुराम का क्रोध"
+  beat: >
+    On the road home, the sky darkens and Parashurama, who wiped out
+    generations of kshatriyas, blocks their path, enraged that Shiva's bow
+    was broken. He challenges Rama to string Vishnu's bow. Rama strings it
+    calmly; Parashurama recognises who Rama is and withdraws. The family
+    returns to a rejoicing Ayodhya. End of the Bala Kanda.
+  characters: [rama, parashurama, dasharatha, sita, lakshmana]
+  hook: "The joyful wedding procession stops dead: the man who destroyed twenty-one generations of kings stands in the road."
+  ending: reflection
+
+# ------------------------------------------------------------- AYODHYA KANDA
+- number: 13
+  kanda: ayodhya
+  title: "Tomorrow, Rama Will Be King"
+  title_hi: "कल राम राजा होंगे"
+  beat: >
+    Years pass. An ageing Dasharatha, troubled by ill omens, decides to
+    crown Rama as Yuvaraja at once, while Bharata is away at his uncle's
+    kingdom. The council and the people rejoice. Ayodhya decorates itself
+    overnight. Rama and Sita fast and keep vigil.
+  characters: [dasharatha, rama, sita, vasishtha, kausalya]
+  hook: "The whole city stayed awake that night, waiting for a dawn that would never come."
+  ending: cliffhanger
+
+- number: 14
+  kanda: ayodhya
+  title: "Manthara's Whisper"
+  title_hi: "मंथरा की चाल"
+  beat: >
+    Kaikeyi's maid Manthara sees the decorations and learns the news.
+    Kaikeyi is at first overjoyed and gives her a gift. Manthara argues,
+    step by step, that Kaikeyi and Bharata will become servants, and
+    reminds her of two boons Dasharatha once promised her after she saved
+    his life in battle. Kaikeyi enters the chamber of anger.
+  characters: [manthara, kaikeyi]
+  hook: "The queen's first reaction to the news was joy. It took one conversation to turn it to poison."
+  ending: cliffhanger
+  review: "Avoid mocking Manthara's physical appearance, which some retellings do."
+
+- number: 15
+  kanda: ayodhya
+  title: "The Two Boons"
+  title_hi: "दो वरदान"
+  beat: >
+    Dasharatha finds Kaikeyi lying on the floor of the chamber of anger and
+    swears on Rama to grant whatever she wants. She asks for her two boons:
+    Bharata crowned, and Rama exiled to the forest for fourteen years.
+    Dasharatha pleads through the night, collapses, and cannot speak the
+    words to Rama himself.
+  characters: [dasharatha, kaikeyi]
+  hook: "A king swore an oath on the person he loved most, and the oath was used against him."
+  ending: cliffhanger
+
+- number: 16
+  kanda: ayodhya
+  title: "Rama Smiles at Exile"
+  title_hi: "मुस्कुराकर वनवास"
+  beat: >
+    Rama is summoned and sees his father broken. Kaikeyi tells him the
+    demand. Rama accepts without anger, because his father's word must be
+    kept. He goes to his mother Kausalya, who is devastated; Lakshmana
+    rages against the king and offers to seize the throne by force. Rama
+    calms him: this is dharma.
+  characters: [rama, kaikeyi, dasharatha, kausalya, lakshmana]
+  hook: "He walked in as the future king and walked out a forest exile, and his face did not change."
+  ending: reflection
+
+- number: 17
+  kanda: ayodhya
+  title: "Where You Go, I Go"
+  title_hi: "जहाँ आप, वहाँ मैं"
+  beat: >
+    Rama tells Sita to stay in Ayodhya. Sita refuses: the forest beside him
+    is better than a palace without him, and she wins the argument.
+    Lakshmana insists on coming too; Sumitra blesses him: "Think of Rama as
+    your father, Sita as your mother, and the forest as Ayodhya." Rama
+    gives away his wealth.
+  characters: [rama, sita, lakshmana, sumitra, kausalya]
+  hook: "He told her the forest was full of danger. Her answer changed his mind."
+  ending: cliffhanger
+  notes: >
+    Urmila's legendary fourteen-year sleep is from later folk tradition,
+    not Valmiki. Do not narrate it as Valmiki's account.
+
+- number: 18
+  kanda: ayodhya
+  title: "The City That Followed"
+  title_hi: "पीछे चलती अयोध्या"
+  beat: >
+    Rama, Sita and Lakshmana put on bark garments. Kaikeyi hands them over;
+    Vasishtha rebukes her. Sumantra drives the chariot while the people run
+    after it and Dasharatha falls in the dust behind. At the Tamasa river
+    the citizens camp with them; Rama leaves quietly before dawn so they
+    will go home.
+  characters: [rama, sita, lakshmana, sumantra, dasharatha, kaikeyi, vasishtha]
+  hook: "An entire city chose to go into exile with its prince."
+  ending: reflection
+
+- number: 19
+  kanda: ayodhya
+  title: "Guha and the Crossing"
+  title_hi: "निषादराज गुह"
+  beat: >
+    At Shringaverapura, Guha, king of the Nishadas and Rama's friend,
+    welcomes them. Rama sleeps on the ground; Lakshmana stays awake all
+    night, talking with Guha. At dawn Rama sends Sumantra back with
+    messages for his father and crosses the Ganga in Guha's boat.
+  characters: [rama, sita, lakshmana, guha, sumantra]
+  hook: "A prince who had slept on silk now slept on grass, and his brother would not close his eyes."
+  ending: reflection
+  notes: >
+    The boatman Kevat washing Rama's feet is from Ramcharitmanas; in
+    Valmiki the boat is provided by Guha.
+
+- number: 20
+  kanda: ayodhya
+  title: "The Hill of Chitrakuta"
+  title_hi: "चित्रकूट"
+  beat: >
+    The exiles reach the sage Bharadwaja at the meeting of the Ganga and
+    Yamuna, who directs them to Chitrakuta. They cross the Yamuna on a
+    raft. Lakshmana builds a hut. For a while, the forest is peaceful and
+    beautiful, and Rama shows Sita its wonders.
+  characters: [rama, sita, lakshmana, bharadwaja]
+  hook: "For a few short months, exile felt like paradise."
+  ending: cliffhanger
+
+- number: 21
+  kanda: ayodhya
+  title: "A King's Last Confession"
+  title_hi: "राजा दशरथ का अंत"
+  beat: >
+    Sumantra returns to Ayodhya alone. That night Dasharatha tells Kausalya
+    a secret from his youth: hunting by sound, he shot a young ascetic
+    filling a water pot for his blind parents, who cursed him to die of
+    grief for a son. Now the curse is fulfilled; he dies calling Rama's
+    name.
+  characters: [dasharatha, kausalya, sumantra, young_ascetic]
+  hook: "An arrow shot in the dark decades earlier finally found its target."
+  ending: cliffhanger
+  notes: >
+    Valmiki does not name the young ascetic; the name Shravana Kumar comes
+    from later tradition. Mention it lightly if at all.
+
+- number: 22
+  kanda: ayodhya
+  title: "Bharata's Fury"
+  title_hi: "भरत का आक्रोश"
+  beat: >
+    Messengers summon Bharata and Shatrughna home without telling them why.
+    Bharata finds his father dead and Rama exiled, and turns on Kaikeyi,
+    disowning her. Shatrughna drags Manthara before him; Bharata stops him
+    from harming a woman. Bharata refuses the throne and performs the
+    funeral rites.
+  characters: [bharata, shatrughna, kaikeyi, manthara, kausalya, vasishtha]
+  hook: "His mother had won him a kingdom. He looked at her as if she were a stranger."
+  ending: cliffhanger
+
+- number: 23
+  kanda: ayodhya
+  title: "An Army in the Forest"
+  title_hi: "वन में सेना"
+  beat: >
+    Bharata sets out with the queens, the priests and an army to bring Rama
+    back. Guha fears an attack, then is moved by Bharata's grief.
+    Bharadwaja tests Bharata's intentions and hosts the army with a
+    miraculous feast. At Chitrakuta, Lakshmana sees the banners and
+    prepares for battle.
+  characters: [bharata, shatrughna, guha, bharadwaja, lakshmana, rama]
+  hook: "Lakshmana saw Ayodhya's flags in the forest and reached for his bow."
+  ending: cliffhanger
+
+- number: 24
+  kanda: ayodhya
+  title: "The Brothers Meet"
+  title_hi: "भरत मिलाप"
+  beat: >
+    Bharata, in bark clothes, falls at Rama's feet. He tells Rama their
+    father is dead. Rama's grief; the brothers offer water to their father
+    on the river bank. The reunion of the mothers with their sons.
+  characters: [bharata, rama, sita, lakshmana, shatrughna, kausalya, kaikeyi, sumitra]
+  hook: "The army Lakshmana feared was led by a man who had come to beg."
+  ending: cliffhanger
+
+- number: 25
+  kanda: ayodhya
+  title: "The Sandals on the Throne"
+  title_hi: "राम की पादुका"
+  beat: >
+    Bharata begs Rama to return and rule. The sage Jabali argues that duty
+    to a dead father is meaningless; Rama answers him firmly. Rama will not
+    break his father's word. Bharata accepts only when Rama gives him his
+    sandals (padukas) to rule in his name, and vows to enter fire if Rama
+    is not back after fourteen years.
+  characters: [bharata, rama, jabali, vasishtha]
+  hook: "Two brothers argued over a kingdom, each one trying to give it away."
+  ending: reflection
+
+- number: 26
+  kanda: ayodhya
+  title: "Into the Deep Forest"
+  title_hi: "घने वन की ओर"
+  beat: >
+    Bharata rules from Nandigrama as a hermit, the sandals on the throne.
+    Rama leaves Chitrakuta, which holds too many memories and is now known
+    to Ayodhya. At the ashram of Atri, the sage's wife Anasuya teaches Sita
+    and gives her garments and ornaments that will never fade. The forest
+    ahead is Dandaka. End of the Ayodhya Kanda.
+  characters: [bharata, rama, sita, lakshmana, atri, anasuya]
+  hook: "Anasuya gave Sita a gift that would never fade. She would need it more than anyone knew."
+  ending: cliffhanger
+
+# -------------------------------------------------------------- ARANYA KANDA
+- number: 27
+  kanda: aranya
+  title: "The Forest of Dandaka"
+  title_hi: "दंडकारण्य"
+  beat: >
+    The sages of Dandaka welcome Rama as their protector. The monster
+    Viradha seizes Sita; Rama and Lakshmana fight him and, since he cannot
+    be killed by weapons, bury him. Freed from a curse, Viradha guides them
+    to the sage Sharabhanga, who ascends to heaven after meeting Rama.
+  characters: [rama, sita, lakshmana, viradha, sharabhanga]
+  hook: "On their very first day in the deep forest, something grabbed Sita."
+  ending: cliffhanger
+
+- number: 28
+  kanda: aranya
+  title: "Sita's Warning"
+  title_hi: "सीता की चेतावनी"
+  beat: >
+    The sages show Rama the bones of ascetics killed by rakshasas; Rama
+    vows to protect them. Sita gently questions him: carrying weapons in a
+    place of peace can lead to violence without cause, and she tells the
+    story of the ascetic who was given a sword. Rama honours her concern
+    and explains his promise. Years of forest life pass at Sutikshna's
+    and other ashrams.
+  characters: [rama, sita, lakshmana, sutikshna]
+  hook: "Before the war began, Sita asked the question no one else would."
+  ending: reflection
+
+- number: 29
+  kanda: aranya
+  title: "Agastya and Panchavati"
+  title_hi: "अगस्त्य और पंचवटी"
+  beat: >
+    They visit the great sage Agastya, who once humbled the Vindhya
+    mountains and digested the demon Vatapi. He gives Rama Vishnu's bow,
+    an inexhaustible quiver and a sword, and sends them to Panchavati on
+    the Godavari. On the way they meet the vulture king Jatayu, an old
+    friend of Dasharatha, who promises to guard Sita.
+  characters: [rama, sita, lakshmana, agastya, jatayu]
+  hook: "A giant vulture blocked their path, and greeted them as family."
+  ending: cliffhanger
+
+- number: 30
+  kanda: aranya
+  title: "Shurpanakha"
+  title_hi: "शूर्पणखा"
+  beat: >
+    Ravana's sister Shurpanakha sees Rama at Panchavati and desires him.
+    Rama, faithful to Sita, refuses; so does Lakshmana. Enraged, she lunges
+    at Sita to kill her, and Lakshmana, at Rama's word, cuts off her nose
+    and ears. She flees screaming to her brother Khara.
+  characters: [shurpanakha, rama, lakshmana, sita]
+  hook: "She came to Panchavati with one wish. She left with a vow of revenge that would burn Lanka."
+  ending: cliffhanger
+  review: >
+    Show the injury without gore. Keep the teasing exchange from feeling
+    like comedy; viewers debate this scene, so stay close to the text.
+
+- number: 31
+  kanda: aranya
+  title: "One Against Fourteen Thousand"
+  title_hi: "एक अकेले राम"
+  beat: >
+    Khara sends fourteen champions, then marches with his brothers Dushana
+    and Trishira and fourteen thousand rakshasas. Rama sends Lakshmana to
+    guard Sita in a cave and faces the army alone. In less than two hours
+    all of them fall. The sages watch from the sky.
+  characters: [rama, lakshmana, sita, khara, dushana, trishira, shurpanakha]
+  hook: "Fourteen thousand warriors against one man, and he asked his brother to leave."
+  ending: cliffhanger
+
+- number: 32
+  kanda: aranya
+  title: "The Ten-Headed King"
+  title_hi: "दशानन"
+  beat: >
+    The survivor Akampana and then Shurpanakha reach Lanka. Introduce
+    Ravana in full: his golden city, his learning, his music, his power,
+    and his pride. Shurpanakha shames him for ignoring the slaughter, and
+    describes Sita's beauty. Ravana resolves to take her.
+  characters: [ravana, shurpanakha, akampana]
+  hook: "Meet the most powerful being in three worlds, and the most dangerous thing about him."
+  ending: cliffhanger
+
+- number: 33
+  kanda: aranya
+  title: "Maricha's Warning"
+  title_hi: "मारीच की चेतावनी"
+  beat: >
+    Ravana flies to Maricha, now living as an ascetic, and asks for help.
+    Maricha remembers Rama's arrow from Vishwamitra's sacrifice and warns
+    Ravana that this path will destroy Lanka. Ravana threatens to kill him.
+    Maricha chooses death by Rama over death by Ravana.
+  characters: [ravana, maricha]
+  hook: "The only demon who had survived Rama's arrow begged his king not to make the same mistake."
+  ending: cliffhanger
+
+- number: 34
+  kanda: aranya
+  title: "The Golden Deer"
+  title_hi: "स्वर्ण मृग"
+  beat: >
+    A deer of gold with silver spots and jewelled horns appears near the
+    hut. Lakshmana suspects a rakshasa trick. Sita longs for it, and Rama
+    goes after it, telling Lakshmana to guard her. The chase leads deep
+    into the forest. Rama's arrow strikes; Maricha dies crying out "Ha
+    Sita! Ha Lakshmana!" in Rama's voice.
+  characters: [rama, sita, lakshmana, maricha]
+  hook: "The most beautiful creature in the forest was the most dangerous."
+  ending: cliffhanger
+
+- number: 35
+  kanda: aranya
+  title: "The Cry in the Forest"
+  title_hi: "वन में पुकार"
+  beat: >
+    Sita hears the cry and begs Lakshmana to go. He refuses: no one can
+    harm Rama, and he was told to guard her. In fear and grief she accuses
+    him of wanting her for himself. Wounded, Lakshmana leaves, calling on
+    the forest gods to protect her.
+  characters: [sita, lakshmana]
+  hook: "The voice sounded exactly like Rama, and Lakshmana knew it was a lie."
+  ending: cliffhanger
+  notes: >
+    The 'Lakshmana rekha' line drawn around the hut is not in Valmiki; it
+    comes from later retellings. Mention that briefly.
+
+- number: 36
+  kanda: aranya
+  title: "The Mendicant at the Door"
+  title_hi: "द्वार पर साधु"
+  beat: >
+    Ravana comes as a wandering ascetic. Sita, bound by hospitality,
+    welcomes him and tells him who she is. He reveals himself and asks her
+    to be his queen; she refuses with fierce contempt. Ravana seizes her
+    and rises into the sky in his chariot.
+  characters: [ravana, sita]
+  hook: "She offered water and a seat to a holy man. He was neither."
+  ending: cliffhanger
+
+- number: 37
+  kanda: aranya
+  title: "Jatayu's Last Battle"
+  title_hi: "जटायु का बलिदान"
+  beat: >
+    The old vulture Jatayu hears Sita's cries and attacks Ravana in the
+    sky, shattering his chariot and killing his charioteer. Ravana cuts off
+    Jatayu's wings. Over the hills Sita drops her ornaments wrapped in her
+    upper cloth near five monkeys watching from a mountain top.
+  characters: [jatayu, ravana, sita, vanaras]
+  hook: "An old bird, sixty thousand years old, flew straight at the most powerful king in the universe."
+  ending: cliffhanger
+
+- number: 38
+  kanda: aranya
+  title: "The Prisoner of Lanka"
+  title_hi: "लंका में बंदिनी"
+  beat: >
+    Ravana shows Sita the wealth of his palace and offers her everything.
+    She places a blade of grass between them and speaks to it, refusing to
+    look at him. Ravana gives her twelve months to change her mind, then
+    sends her to the Ashoka grove under guard.
+  characters: [ravana, sita]
+  hook: "She was surrounded by all the gold in the world, and spoke only to a blade of grass."
+  ending: cliffhanger
+
+- number: 39
+  kanda: aranya
+  title: "The Empty Hut"
+  title_hi: "सूनी कुटिया"
+  beat: >
+    Rama meets Lakshmana on the path and knows at once. The empty hut.
+    Rama's grief turns to rage against the whole world; Lakshmana calms
+    him. They find signs of battle and then the dying Jatayu, who tells
+    them Ravana took Sita south. Rama performs Jatayu's funeral rites as
+    he would his father's.
+  characters: [rama, lakshmana, jatayu]
+  hook: "The hut was empty, and the man who had faced fourteen thousand warriors fell apart."
+  ending: reflection
+
+- number: 40
+  kanda: aranya
+  title: "Shabari's Long Wait"
+  title_hi: "शबरी की प्रतीक्षा"
+  beat: >
+    The headless monster Kabandha seizes the brothers; they cut off his
+    arms and cremate him, freeing a celestial being who tells them to seek
+    Sugriva. They reach the ashram of Shabari, an elderly ascetic who has
+    waited years for Rama. She serves them and, her wait fulfilled, ascends
+    in fire. End of the Aranya Kanda.
+  characters: [rama, lakshmana, kabandha, shabari]
+  hook: "Every day for years, she swept the path for a guest she had never met."
+  ending: reflection
+  notes: >
+    Shabari tasting each berry before offering it is from later devotional
+    tradition, not Valmiki. Mention it as a beloved later addition.
+
+# ---------------------------------------------------------- KISHKINDHA KANDA
+- number: 41
+  kanda: kishkindha
+  title: "The Messenger in Disguise"
+  title_hi: "हनुमान से भेंट"
+  beat: >
+    By Lake Pampa, Rama grieves amid the spring beauty. The exiled monkey
+    king Sugriva sees two armed strangers and fears they are Vali's agents.
+    He sends his minister Hanuman disguised as a mendicant. Hanuman's
+    flawless speech astonishes Rama. Hanuman reveals himself and carries
+    the brothers on his shoulders to Sugriva.
+  characters: [rama, lakshmana, hanuman, sugriva]
+  hook: "The first time Rama met Hanuman, Hanuman was pretending to be someone else."
+  ending: cliffhanger
+
+- number: 42
+  kanda: kishkindha
+  title: "A Friendship Sworn by Fire"
+  title_hi: "अग्नि साक्षी मित्रता"
+  beat: >
+    Rama and Sugriva swear friendship walking around a fire. Sugriva shows
+    the ornaments Sita dropped; Rama breaks down. Lakshmana recognises only
+    her anklets, since he only ever looked at her feet in respect. Sugriva
+    promises to find Sita; Rama promises to help him.
+  characters: [rama, lakshmana, sugriva, hanuman]
+  hook: "Lakshmana could not recognise Sita's earrings, and the reason is beautiful."
+  ending: cliffhanger
+
+- number: 43
+  kanda: kishkindha
+  title: "Vali and Sugriva"
+  title_hi: "बालि और सुग्रीव"
+  beat: >
+    Sugriva tells his story: his elder brother Vali, mighty king of
+    Kishkindha, chased the demon Mayavi into a cave. After a year Sugriva
+    saw blood flow out, believed Vali dead, sealed the cave and was
+    crowned. Vali returned, believed he had been betrayed, threw Sugriva
+    out and took his wife Ruma.
+  characters: [sugriva, vali, mayavi, ruma]
+  hook: "Two brothers, one cave, and a misunderstanding that broke a kingdom."
+  ending: cliffhanger
+
+- number: 44
+  kanda: kishkindha
+  title: "Seven Trees with One Arrow"
+  title_hi: "सात ताड़ एक बाण"
+  beat: >
+    Sugriva doubts anyone can defeat Vali, who kicked the giant buffalo
+    demon Dundubhi's corpse across miles. Rama flicks the skeleton far
+    away with his toe, then shoots an arrow through seven sala trees, a
+    hill and into the underworld. Sugriva is convinced.
+  characters: [rama, sugriva, lakshmana, hanuman]
+  hook: "Sugriva needed proof. One arrow pierced seven giant trees and kept going."
+  ending: cliffhanger
+
+- number: 45
+  kanda: kishkindha
+  title: "The Death of Vali"
+  title_hi: "बालि वध"
+  beat: >
+    Sugriva challenges Vali and is beaten, because Rama cannot tell the
+    brothers apart. With a garland of flowers on Sugriva, they fight
+    again; Rama shoots Vali from behind a tree. The dying Vali condemns
+    Rama for striking unseen; Rama answers him on dharma and on Vali's
+    taking of his brother's wife. Vali accepts and entrusts Angada to Rama.
+  characters: [rama, vali, sugriva, angada]
+  hook: "The arrow came from behind a tree, and the dying king demanded to know why."
+  ending: reflection
+  review: >
+    One of the most debated moments in the epic. Present Vali's accusation
+    and Rama's answer fairly, as Valmiki does, without taking sides beyond
+    the text.
+
+- number: 46
+  kanda: kishkindha
+  title: "Tara's Lament"
+  title_hi: "तारा का विलाप"
+  beat: >
+    Vali's wise queen Tara, who warned him not to fight, mourns over his
+    body. Sugriva, filled with remorse, wants to die too. Rama consoles
+    them. Sugriva is crowned king of Kishkindha and Angada named heir.
+    Rama and Lakshmana wait out the four months of the rains on a mountain.
+  characters: [tara, sugriva, angada, rama, lakshmana]
+  hook: "She had warned him. Now she was the only one brave enough to speak to his killer."
+  ending: reflection
+
+- number: 47
+  kanda: kishkindha
+  title: "The Forgotten Promise"
+  title_hi: "भूला हुआ वचन"
+  beat: >
+    The rains end. Sugriva, lost in royal pleasures, forgets his promise.
+    Hanuman reminds him and he sends for armies. Rama, grieving through the
+    monsoon, sends an angry Lakshmana to Kishkindha. Lakshmana twangs his
+    bow at the gates; Tara meets him and calms him; Sugriva apologises.
+  characters: [sugriva, hanuman, lakshmana, tara, rama]
+  hook: "Four months of rain. Four months of waiting. And the king had forgotten."
+  ending: cliffhanger
+
+- number: 48
+  kanda: kishkindha
+  title: "The Great Search"
+  title_hi: "सीता की खोज"
+  beat: >
+    Millions of vanaras gather. Sugriva describes the four corners of the
+    earth and sends search parties in every direction, with one month to
+    return. Rama gives Hanuman his signet ring, sensing he will be the one.
+    The southern party under Angada gets lost in Swayamprabha's enchanted
+    cave and is carried out to the seashore, their month already over.
+  characters: [sugriva, hanuman, angada, jambavan, rama, swayamprabha]
+  hook: "Rama gave his ring to only one of the millions, as if he already knew."
+  ending: cliffhanger
+
+- number: 49
+  kanda: kishkindha
+  title: "Remember Who You Are"
+  title_hi: "हनुमान, अपनी शक्ति पहचानो"
+  beat: >
+    Facing failure, the southern party resolves to fast to death on the
+    shore. Their talk of Jatayu brings his elder brother Sampati, who can
+    see across the ocean: Sita is in Lanka, a hundred yojanas away. Who can
+    leap it? Jambavan turns to the silent Hanuman and tells him of his
+    birth and childhood, when he leapt for the sun. Hanuman grows to the
+    size of a mountain. End of the Kishkindha Kanda.
+  characters: [hanuman, jambavan, angada, sampati]
+  hook: "The strongest of them all sat in silence, because he had forgotten what he could do."
+  ending: cliffhanger
+  notes: >
+    The curse that made Hanuman forget his powers is told in the Uttara
+    Kanda; here Jambavan only reminds him of his strength.
+
+# ------------------------------------------------------------- SUNDARA KANDA
+- number: 50
+  kanda: sundara
+  title: "The Leap Across the Ocean"
+  title_hi: "समुद्र लाँघना"
+  beat: >
+    Hanuman leaps from Mount Mahendra. The mountain Mainaka rises from the
+    sea to offer him rest; he touches it and flies on. The serpent mother
+    Surasa tests him and he outwits her by shrinking. The shadow-grabbing
+    demoness Simhika seizes him and he destroys her. He lands on Lanka's
+    shore.
+  characters: [hanuman, mainaka, surasa, simhika]
+  hook: "One hundred yojanas of open ocean, and three challenges waiting in the middle."
+  ending: cliffhanger
+
+- number: 51
+  kanda: sundara
+  title: "Lanka by Night"
+  title_hi: "रात की लंका"
+  beat: >
+    Hanuman waits for dark and shrinks to the size of a cat. Lankini, the
+    guardian spirit of the city, stops him; his blow fulfils a prophecy
+    of Lanka's fall. He searches palace after palace, the wonders of Lanka
+    and Ravana's sleeping chamber, and mistakes Mandodari for Sita, then
+    rejects the thought. Despair: Sita is nowhere.
+  characters: [hanuman, lankini, mandodari, ravana]
+  hook: "The most beautiful city on earth, and somewhere in it, one prisoner."
+  ending: cliffhanger
+
+- number: 52
+  kanda: sundara
+  title: "In the Ashoka Grove"
+  title_hi: "अशोक वाटिका"
+  beat: >
+    Hanuman finds a pale, grieving woman under a shimshapa tree, guarded by
+    fearsome rakshasis, and knows her. At dawn Ravana arrives with his
+    queens, pleads and threatens: two months remain. Sita answers him with
+    contempt. The rakshasis torment her; the old rakshasi Trijata tells of
+    her dream of Ravana's fall.
+  characters: [sita, hanuman, ravana, trijata]
+  hook: "Hidden in the branches, Hanuman watched the king of Lanka beg."
+  ending: cliffhanger
+
+- number: 53
+  kanda: sundara
+  title: "Rama's Ring"
+  title_hi: "राम की मुद्रिका"
+  beat: >
+    Hanuman softly recites Rama's story from the tree so Sita will not be
+    frightened. He comes down and speaks to her; she suspects a trick of
+    Ravana. He describes Rama and gives her the signet ring. Her joy. He
+    offers to carry her back on his back; she refuses: Rama must win her
+    back himself.
+  characters: [hanuman, sita]
+  hook: "After ten months, Sita heard Rama's name spoken by a stranger in a tree."
+  ending: reflection
+
+- number: 54
+  kanda: sundara
+  title: "The Jewel and the Crow"
+  title_hi: "चूड़ामणि"
+  beat: >
+    Sita gives Hanuman her hair jewel (chudamani) as a token, and tells a
+    private memory only Rama knows: at Chitrakuta, a crow attacked her, and
+    Rama turned a blade of grass into a weapon that chased it across the
+    three worlds. Her message to Rama: she can live only one more month.
+  characters: [sita, hanuman]
+  hook: "To prove the message was real, Sita shared a secret only Rama would know."
+  ending: cliffhanger
+
+- number: 55
+  kanda: sundara
+  title: "Hanuman Unleashed"
+  title_hi: "हनुमान का पराक्रम"
+  beat: >
+    Hanuman decides to test Lanka's strength. He destroys the Ashoka grove
+    (but not Sita's tree). He defeats the kinkara guards, the sons of
+    ministers, five commanders and Ravana's young son Akshaya Kumara.
+  characters: [hanuman, akshaya_kumara, ravana]
+  hook: "He had found Sita. Now he wanted Ravana to know he had been there."
+  ending: cliffhanger
+
+- number: 56
+  kanda: sundara
+  title: "Before Ravana's Throne"
+  title_hi: "रावण के दरबार में"
+  beat: >
+    Indrajit binds Hanuman with Brahma's weapon; Hanuman lets it hold him.
+    In Ravana's court, he speaks fearlessly and warns Ravana to return
+    Sita. Ravana orders him killed; Vibhishana argues that envoys must not
+    be killed. Ravana orders his tail set on fire instead.
+  characters: [hanuman, indrajit, ravana, vibhishana]
+  hook: "Hanuman could have broken free. He chose to be captured."
+  ending: cliffhanger
+
+- number: 57
+  kanda: sundara
+  title: "Lanka Burns"
+  title_hi: "लंका दहन"
+  beat: >
+    His tail wrapped in oiled cloth and set ablaze, Hanuman shrinks free,
+    grows huge and leaps from roof to roof, setting Lanka on fire. Then,
+    terrified, he fears Sita may have burnt too. He rushes to the grove:
+    she is safe, the fire did not touch her. He takes leave of her.
+  characters: [hanuman, sita, ravana]
+  hook: "They set his tail on fire to humiliate him. It was the worst mistake Lanka ever made."
+  ending: cliffhanger
+
+- number: 58
+  kanda: sundara
+  title: "Seen: Sita"
+  title_hi: "देखी सीता"
+  beat: >
+    Hanuman leaps back to the waiting vanaras: his first words are "Seen,
+    Sita!" The joyful army raids Sugriva's honey garden, Madhuvana, and
+    Sugriva understands the meaning. Before Rama, Hanuman gives the
+    chudamani and Sita's message. Rama embraces Hanuman. End of the
+    Sundara Kanda.
+  characters: [hanuman, angada, sugriva, rama, lakshmana, jambavan]
+  hook: "Two words that ended ten months of not knowing."
+  ending: reflection
+
+# -------------------------------------------------------------- YUDDHA KANDA
+- number: 59
+  kanda: yuddha
+  title: "The Council of Lanka"
+  title_hi: "लंका की सभा"
+  beat: >
+    The vanara army marches south. In Lanka, Ravana holds council; his
+    generals boast. Vibhishana, his younger brother, warns that the omens
+    are bad and Sita must be returned. Ravana insults him in front of the
+    court.
+  characters: [ravana, vibhishana, indrajit, prahasta, kumbhakarna]
+  hook: "Every minister told the king what he wanted to hear, except his own brother."
+  ending: cliffhanger
+  notes: >
+    Kumbhakarna's first counsel (that Ravana acted wrongly, but he will
+    fight anyway) can be mentioned; he is woken briefly in some recensions.
+
+- number: 60
+  kanda: yuddha
+  title: "The Brother Who Crossed Over"
+  title_hi: "विभीषण शरणागति"
+  beat: >
+    Vibhishana leaves Lanka with four companions and asks Rama for refuge.
+    Sugriva and others suspect a spy. Hanuman speaks for him. Rama declares
+    he will protect anyone who comes to him for refuge, even Ravana
+    himself. Vibhishana is anointed future king of Lanka.
+  characters: [vibhishana, rama, sugriva, hanuman, lakshmana]
+  hook: "The enemy's brother stood at the gate. Everyone said kill him. Rama said welcome."
+  ending: reflection
+
+- number: 61
+  kanda: yuddha
+  title: "Rama and the Ocean"
+  title_hi: "राम और समुद्र"
+  beat: >
+    For three days Rama lies on kusha grass praying to the ocean to make
+    way. The ocean is silent. Rama's patience ends: he fits a terrible
+    weapon to his bow and the sea boils. The ocean god Samudra rises, asks
+    forgiveness and tells him the vanara Nala can build a bridge.
+  characters: [rama, lakshmana, samudra, nala]
+  hook: "He asked politely for three days. On the fourth, he raised his bow at the sea."
+  ending: cliffhanger
+
+- number: 62
+  kanda: yuddha
+  title: "The Bridge"
+  title_hi: "सेतु बंधन"
+  beat: >
+    Nala, son of Vishwakarma, leads the vanaras in building a bridge of
+    rocks, trees and whole hills across the ocean in five days. The army
+    crosses to Lanka and camps on Mount Suvela, looking down at the city.
+  characters: [nala, rama, vanaras, sugriva]
+  hook: "An army of monkeys built a bridge across the ocean in five days."
+  ending: cliffhanger
+  notes: >
+    Stones floating because Rama's name was written on them, and the
+    helpful squirrel, are from later retellings and folk tradition, not
+    Valmiki. Both are loved; mention them as such.
+
+- number: 63
+  kanda: yuddha
+  title: "Spies and Illusions"
+  title_hi: "माया और छल"
+  beat: >
+    Ravana's spies Shuka and Sarana are caught counting the army; Rama
+    lets them go to report what they saw. Ravana has a sorcerer make an
+    illusion of Rama's severed head and bow and shows it to Sita. She
+    collapses in grief, until the illusion vanishes and Sarama, Vibhishana's
+    wife, comforts her with the truth.
+  characters: [ravana, shuka, sarana, sita, sarama, vidyujjihva]
+  hook: "Ravana showed Sita her husband's head. It was the cruellest lie of the war."
+  ending: cliffhanger
+  review: "Depict the illusion of the severed head without gore."
+
+- number: 64
+  kanda: yuddha
+  title: "Angada's Embassy"
+  title_hi: "अंगद का दूत कर्म"
+  beat: >
+    The army surrounds Lanka. Rama sends Angada as a last envoy of peace:
+    return Sita or face war. Ravana's guards seize Angada; he leaps up with
+    them and shatters a palace tower. The war begins at dawn.
+  characters: [angada, ravana, rama]
+  hook: "One last chance for peace, delivered by the son of the king Rama killed."
+  ending: cliffhanger
+  notes: >
+    Angada planting his foot that no one could move is from later
+    retellings (Ramcharitmanas), not Valmiki.
+
+- number: 65
+  kanda: yuddha
+  title: "The Serpent Arrows"
+  title_hi: "नागपाश"
+  beat: >
+    The first day's battle. Indrajit, invisible in the clouds, binds Rama
+    and Lakshmana with serpent arrows; they fall as if dead. Sita is flown
+    over the battlefield in the Pushpaka to see them. Garuda arrives and
+    the serpents flee; the brothers rise healed.
+  characters: [indrajit, rama, lakshmana, garuda, sita, trijata]
+  hook: "On the first day of the war, Rama fell."
+  ending: cliffhanger
+
+- number: 66
+  kanda: yuddha
+  title: "Lanka's Generals Fall"
+  title_hi: "लंका के सेनापति"
+  beat: >
+    Ravana sends his commanders one by one: Dhumraksha falls to Hanuman,
+    Vajradamshtra to Angada, Akampana to Hanuman, and the great commander
+    Prahasta to Nila. Ravana realises he must fight himself.
+  characters: [hanuman, angada, nila, prahasta, ravana]
+  hook: "One by one, the greatest warriors of Lanka walked out of the gate. None came back."
+  ending: cliffhanger
+
+- number: 67
+  kanda: yuddha
+  title: "Go Home and Rest, Ravana"
+  title_hi: "आज जाओ, कल लौटना"
+  beat: >
+    Ravana enters the battle. He wounds Lakshmana with a spear that
+    Hanuman carries away; Hanuman and Ravana trade blows. Rama, standing on
+    Hanuman's shoulders, defeats Ravana, shatters his chariot and crown,
+    and lets him go: "You are tired. Go and come back tomorrow."
+  characters: [ravana, rama, lakshmana, hanuman]
+  hook: "Rama had Ravana at his mercy, and sent him home to rest."
+  ending: cliffhanger
+
+- number: 68
+  kanda: yuddha
+  title: "Waking Kumbhakarna"
+  title_hi: "कुंभकर्ण का जागरण"
+  beat: >
+    Humiliated, Ravana orders his giant brother Kumbhakarna woken from his
+    months-long sleep with drums, elephants, mountains of food. Kumbhakarna
+    tells Ravana plainly that he has done wrong, but out of loyalty goes to
+    fight. The vanaras flee at the sight of him.
+  characters: [kumbhakarna, ravana]
+  hook: "It took a thousand elephants walking on him to wake him up."
+  ending: cliffhanger
+  notes: >
+    The famous boon of sleep (asked for by mistake) is told in the Uttara
+    Kanda origin stories.
+
+- number: 69
+  kanda: yuddha
+  title: "The Fall of a Giant"
+  title_hi: "कुंभकर्ण वध"
+  beat: >
+    Kumbhakarna devours vanaras and carries Sugriva off unconscious;
+    Sugriva bites off his ears and nose and escapes. Rama faces him, cuts
+    off his arms and legs with arrows and finally his head, which falls
+    into the sea. Ravana's grief.
+  characters: [kumbhakarna, rama, sugriva, ravana]
+  hook: "He knew his brother was wrong, and fought for him anyway."
+  ending: reflection
+  review: "Keep the dismemberment stylised and gore-free on screen."
+
+- number: 70
+  kanda: yuddha
+  title: "The Night of the Brahmastra"
+  title_hi: "ब्रह्मास्त्र की रात"
+  beat: >
+    Ravana's sons Trishira, Atikaya and others fall. Indrajit returns,
+    invisible, and strikes with the Brahmastra: Rama, Lakshmana and
+    millions of vanaras fall. In the dark, Vibhishana and Hanuman search
+    the field and find the wounded old bear Jambavan, whose first question
+    is "Is Hanuman alive?"
+  characters: [indrajit, rama, lakshmana, hanuman, vibhishana, jambavan, atikaya]
+  hook: "The whole army lay on the ground, and one wounded old bear asked about only one name."
+  ending: cliffhanger
+
+- number: 71
+  kanda: yuddha
+  title: "The Mountain of Herbs"
+  title_hi: "संजीवनी"
+  beat: >
+    Jambavan sends Hanuman to the Himalayas for four healing herbs on a
+    mountain between Kailasa and Rishabha. The herbs hide from him, so he
+    tears up the whole mountain and flies back with it. Its fragrance
+    alone revives Rama, Lakshmana and the army.
+  characters: [hanuman, jambavan, rama, lakshmana]
+  hook: "He could not find the herb, so he brought the whole mountain."
+  ending: cliffhanger
+  notes: >
+    In Valmiki this happens twice (here, and when Lakshmana is struck by
+    Ravana's spear, episode 74). Many retellings merge them into one, often
+    adding Kalanemi and the encounter with Bharata, which are from later
+    versions.
+
+- number: 72
+  kanda: yuddha
+  title: "Indrajit's Cruel Trick"
+  title_hi: "मायावी सीता"
+  beat: >
+    The vanaras set Lanka ablaze by night. Kumbhakarna's sons and other
+    champions fall. Indrajit appears in his chariot with an illusion of
+    Sita and kills her before Hanuman's eyes. Rama faints with grief;
+    Vibhishana reveals it was an illusion to buy time for Indrajit's
+    sacrifice at Nikumbhila, which would make him invincible.
+  characters: [indrajit, hanuman, rama, vibhishana, lakshmana]
+  hook: "Hanuman watched Sita die, and could do nothing."
+  ending: cliffhanger
+  review: "Depict the illusion's killing without gore."
+
+- number: 73
+  kanda: yuddha
+  title: "Lakshmana and Indrajit"
+  title_hi: "लक्ष्मण और इंद्रजीत"
+  beat: >
+    Lakshmana, with Vibhishana as guide, interrupts Indrajit's sacrifice.
+    A long duel between the two greatest archers of the war. Lakshmana
+    fires an arrow invoking Rama's truthfulness, and Indrajit, conqueror
+    of Indra, falls.
+  characters: [lakshmana, indrajit, vibhishana, hanuman]
+  hook: "The only man who had ever defeated Indra, against the brother who never left Rama's side."
+  ending: cliffhanger
+
+- number: 74
+  kanda: yuddha
+  title: "Ravana's Fury"
+  title_hi: "रावण का क्रोध"
+  beat: >
+    Ravana, mad with grief for Indrajit, nearly kills Sita and is stopped
+    by his minister Suparshva. He goes to war himself. He hurls a deadly
+    spear (shakti) at Lakshmana, who falls. Rama's anguish. On the physician
+    Sushena's advice Hanuman brings the herb mountain again and Lakshmana
+    revives.
+  characters: [ravana, lakshmana, rama, hanuman, sushena]
+  hook: "With his son dead, Ravana had nothing left to lose."
+  ending: cliffhanger
+
+- number: 75
+  kanda: yuddha
+  title: "Hymn to the Sun"
+  title_hi: "आदित्य हृदय"
+  beat: >
+    The final duel begins. Indra sends his own chariot and charioteer
+    Matali to Rama. As Rama tires, the sage Agastya appears on the
+    battlefield and teaches him the Aditya Hridayam, the hymn to the sun.
+    Rama recites it three times and turns to face Ravana renewed.
+  characters: [rama, ravana, matali, agastya]
+  hook: "In the middle of the final battle, a sage walked onto the field to teach a prayer."
+  ending: cliffhanger
+  notes: >
+    Some scholars consider the Aditya Hridayam a later interpolation; it
+    is in most popular editions.
+
+- number: 76
+  kanda: yuddha
+  title: "The Fall of Ravana"
+  title_hi: "रावण वध"
+  beat: >
+    Rama and Ravana fight for days and nights. Each time Rama cuts off one
+    of Ravana's heads, another grows back. Matali reminds Rama of the
+    Brahmastra given by Agastya. Rama fires it; it pierces Ravana's heart
+    and he falls. The gods rain flowers.
+  characters: [rama, ravana, matali]
+  hook: "He cut off a head. Another grew. He cut again. Another grew."
+  ending: reflection
+  notes: >
+    The arrow to Ravana's navel (nectar stored there) is from later
+    retellings; Valmiki has the Brahmastra striking his heart.
+
+- number: 77
+  kanda: yuddha
+  title: "Enmity Ends With Death"
+  title_hi: "मृत्यु पर वैर का अंत"
+  beat: >
+    Mandodari and Ravana's queens mourn him; Mandodari's lament recalls
+    his greatness and his fatal desire. Vibhishana hesitates to perform the
+    rites for a brother who did such wrong. Rama tells him enmity ends with
+    death: Ravana was a great warrior and must be honoured. Vibhishana is
+    crowned king of Lanka.
+  characters: [mandodari, vibhishana, rama, ravana]
+  hook: "The war was won. Then Rama asked something of the victor no one expected."
+  ending: reflection
+
+- number: 78
+  kanda: yuddha
+  title: "The Fire Ordeal"
+  title_hi: "अग्नि परीक्षा"
+  beat: >
+    Hanuman brings the news to Sita. Sita is brought before Rama, who
+    speaks harsh words about her stay in Ravana's house in front of
+    everyone. Sita answers him with dignity, asks Lakshmana to build a
+    pyre and enters the fire. Agni rises with her unharmed, the gods
+    appear, and Dasharatha speaks from heaven. Rama accepts her, saying
+    he never doubted her and did this for the world's sake.
+  characters: [sita, rama, lakshmana, hanuman, agni, dasharatha]
+  hook: "Victory was supposed to end the story. Instead came its hardest test."
+  ending: reflection
+  review: >
+    Deeply debated scene. Tell it faithfully, give Sita's reply its full
+    weight, and do not editorialise. Ramcharitmanas has a 'shadow Sita'
+    (Maya Sita) concept here; mention it as a different tradition.
+
+- number: 79
+  kanda: yuddha
+  title: "The Flight Home"
+  title_hi: "पुष्पक विमान"
+  beat: >
+    In the flying chariot Pushpaka, Rama shows Sita the places of their
+    journey: the bridge, Kishkindha, Pampa, Panchavati, Chitrakuta. The
+    fourteen years are ending, so Rama sends Hanuman ahead to Bharata,
+    who had vowed to enter fire if Rama was late. Hanuman finds Bharata in
+    bark clothes, waiting.
+  characters: [rama, sita, lakshmana, hanuman, bharata, sugriva, vibhishana]
+  hook: "Fourteen years were ending, and a pyre in Nandigrama was ready."
+  ending: cliffhanger
+
+- number: 80
+  kanda: yuddha
+  title: "Rama Rajya"
+  title_hi: "राम राज्य"
+  beat: >
+    The reunion at Nandigrama. Bharata returns the kingdom with the
+    sandals. Rama is crowned king of Ayodhya with Sita by his side. Gifts
+    to the allies; Sita gives Hanuman her pearl necklace. Valmiki describes
+    the reign: no untimely death, no famine, justice for all. End of the
+    Yuddha Kanda, where many traditions end the epic.
+  characters: [rama, sita, bharata, lakshmana, shatrughna, hanuman, vasishtha, kausalya, sugriva, vibhishana]
+  hook: "Fourteen years earlier, the city waited all night for a coronation that never came. Tonight it came."
+  ending: reflection
+  notes: >
+    Many scholars regard the Uttara Kanda as a later addition, and many
+    retellings end here. Consider making episode 80 the season finale and
+    presenting the Uttara Kanda as a separate season.
+
+# -------------------------------------------------------------- UTTARA KANDA
+# All Uttara Kanda episodes carry review flags: many scholars consider this
+# Kanda a later addition, and several stories are contested today.
+
+- number: 81
+  kanda: uttara
+  title: "How Ravana Became Ravana"
+  title_hi: "रावण का उदय"
+  beat: >
+    Told by the sage Agastya to the court of Ayodhya: Ravana's birth to
+    the sage Vishrava and the rakshasi Kaikasi; his brothers Kumbhakarna
+    (who asked by mistake for endless sleep) and Vibhishana; his fierce
+    penance, offering his heads one by one; Brahma's boon; and his
+    seizure of Lanka and the Pushpaka from his half-brother Kubera.
+  characters: [ravana, kumbhakarna, vibhishana, brahma, kubera, agastya]
+  hook: "He was the grandson of a great sage. How did he become a demon king?"
+  ending: cliffhanger
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 82
+  kanda: uttara
+  title: "The Curses That Followed Ravana"
+  title_hi: "रावण के शाप"
+  beat: >
+    Ravana's conquests across the worlds, and the curses he earned along
+    the way: Nandi, who said monkeys would destroy him; and Vedavati, the
+    ascetic woman he assaulted, who entered fire vowing to be reborn as the
+    cause of his death.
+  characters: [ravana, nandi, vedavati]
+  hook: "Every enemy Ravana made left him a curse, and one of them was reborn."
+  ending: cliffhanger
+  review: >
+    Uttara Kanda. Vedavati's story involves assault; handle it with
+    restraint and no visual depiction of the attack.
+
+- number: 83
+  kanda: uttara
+  title: "The Defeats of Ravana"
+  title_hi: "रावण की पराजय"
+  beat: >
+    Ravana was not always the victor: he tried to lift Mount Kailasa and
+    was pinned under Shiva's toe, where he sang Shiva's praise and earned
+    his name; King Kartavirya Arjuna tied him up like a toy; and Vali held
+    him in his armpit while bathing in four oceans, until Ravana asked for
+    his friendship.
+  characters: [ravana, shiva, kartavirya_arjuna, vali]
+  hook: "The king who conquered the gods was once carried around the world in a monkey's armpit."
+  ending: reflection
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 84
+  kanda: uttara
+  title: "The Childhood of Hanuman"
+  title_hi: "हनुमान का बचपन"
+  beat: >
+    Agastya tells Rama of Hanuman's childhood: born to Anjana and Kesari
+    as the son of the wind god Vayu, he leapt for the rising sun thinking
+    it a fruit; Indra struck him with the thunderbolt; Vayu withdrew all
+    air from the world in grief; the gods gave the child boons; and young
+    Hanuman's pranks led the sages to curse him to forget his powers until
+    reminded.
+  characters: [hanuman, anjana, vayu, indra, agastya]
+  hook: "As a baby, he tried to eat the sun."
+  ending: reflection
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 85
+  kanda: uttara
+  title: "What the People Whispered"
+  title_hi: "प्रजा की बातें"
+  beat: >
+    Years of happiness in Ayodhya; Sita is expecting a child. Rama asks his
+    friend Bhadra what the people say of him. Reluctantly, Bhadra tells
+    him: they praise him, but question his taking back Sita after she
+    lived in Ravana's house. Rama's anguish as king and husband.
+  characters: [rama, sita, bhadra]
+  hook: "The king asked what his people really thought. He wished he hadn't."
+  ending: cliffhanger
+  notes: >
+    The washerman whose words reach Rama comes from later retellings; in
+    Valmiki the report comes from Bhadra about the people in general.
+  review: "Uttara Kanda. Deeply sensitive; stay with the text, do not editorialise."
+
+- number: 86
+  kanda: uttara
+  title: "Sita in the Forest Again"
+  title_hi: "सीता का वनवास"
+  beat: >
+    Rama orders Lakshmana to take Sita to the forest near Valmiki's ashram
+    and leave her there. Lakshmana obeys in agony and tells her at the
+    river bank. Sita's dignified message to Rama. Valmiki finds her and
+    gives her shelter.
+  characters: [rama, lakshmana, sita, valmiki]
+  hook: "Lakshmana was given the hardest order of his life, and he could not refuse it."
+  ending: cliffhanger
+  review: >
+    Uttara Kanda. Among the most debated episodes in Indian tradition.
+    Give Sita's voice full weight. Consider adding a short note on how
+    different traditions view it.
+
+- number: 87
+  kanda: uttara
+  title: "The Twins in the Ashram"
+  title_hi: "लव और कुश"
+  beat: >
+    Shatrughna, on his way to fight the demon Lavana, stays a night at
+    Valmiki's ashram the night Sita gives birth to twin sons, Lava and
+    Kusha. Shatrughna defeats Lavana and founds Madhura (Mathura). The
+    twins grow up in the ashram, learning the Ramayana from Valmiki.
+  characters: [shatrughna, sita, lava, kusha, valmiki, lavanasura]
+  hook: "The night Ayodhya's princes were born, no one in Ayodhya knew."
+  ending: cliffhanger
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 88
+  kanda: uttara
+  title: "Shambuka"
+  title_hi: "शंबूक"
+  beat: >
+    A Brahmin's young son dies and his father blames the king. Narada says
+    a shudra named Shambuka is performing penance, against the order of
+    the age. Rama finds Shambuka and kills him, and the child returns to
+    life.
+  characters: [rama, shambuka, narada]
+  hook: "A child's death, a grieving father, and the most controversial episode in the epic."
+  ending: reflection
+  review: >
+    STRONGLY CONSIDER SKIPPING. This story is widely criticised today as
+    caste-based, many argue it is a later interpolation, and it is a real
+    risk for audience backlash and community-guidelines complaints. If
+    kept, it needs careful framing and your explicit sign-off.
+
+- number: 89
+  kanda: uttara
+  title: "Two Boys Sing a Story"
+  title_hi: "राम कथा का गायन"
+  beat: >
+    Rama performs the Ashvamedha with a golden image of Sita by his side,
+    refusing to remarry. Valmiki brings Lava and Kusha, who sing the
+    Ramayana in the assembly, day after day. Rama realises the singers are
+    his own sons, and asks Valmiki to bring Sita to swear her purity
+    before the people.
+  characters: [lava, kusha, rama, valmiki]
+  hook: "Two boys sang the king's own life story to his face, and he did not know they were his sons."
+  ending: cliffhanger
+  notes: >
+    The twins capturing the sacrificial horse and fighting Rama's army is
+    from later retellings, not Valmiki.
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 90
+  kanda: uttara
+  title: "The Earth Takes Back Her Daughter"
+  title_hi: "धरती में समाईं सीता"
+  beat: >
+    Sita comes before the assembly with Valmiki, who vouches for her. Sita
+    calls on the Earth, her mother: if she has never thought of anyone but
+    Rama, let the Earth receive her. The ground opens, the goddess Bhumi
+    rises on a throne and takes Sita into the earth. Rama's grief.
+  characters: [sita, valmiki, rama, bhumi, lava, kusha]
+  hook: "She did not argue. She did not plead. She called her mother."
+  ending: reflection
+  review: "Uttara Kanda. Emotionally heavy; give Sita the final word."
+
+- number: 91
+  kanda: uttara
+  title: "Time Comes to Ayodhya"
+  title_hi: "काल का आगमन"
+  beat: >
+    After a long reign, Time (Kala) comes as an ascetic and asks Rama for a
+    private meeting: anyone who interrupts must be killed. Lakshmana guards
+    the door. The sage Durvasa arrives and threatens to curse the whole
+    kingdom unless he sees Rama now. Lakshmana enters to save the kingdom.
+    Rama must give him up; Lakshmana walks to the Sarayu and leaves his
+    body.
+  characters: [rama, lakshmana, kala, durvasa]
+  hook: "Lakshmana had to choose between his brother's promise and the whole kingdom."
+  ending: cliffhanger
+  review: "Uttara Kanda (contested authorship)."
+
+- number: 92
+  kanda: uttara
+  title: "The Story That Never Ends"
+  title_hi: "अनंत कथा"
+  beat: >
+    Rama crowns Lava and Kusha, and with his brothers and the people of
+    Ayodhya walks into the Sarayu river and returns to his divine form as
+    Vishnu. Hanuman is asked to remain on earth as long as Rama's story is
+    told. Close the series by returning to Valmiki and the krauncha bird:
+    the story is still being sung.
+  characters: [rama, bharata, shatrughna, hanuman, lava, kusha, vishnu, valmiki]
+  hook: "The last command Rama gave Hanuman was simple: stay, as long as my story is told."
+  ending: reflection
+  review: "Uttara Kanda (contested authorship). Series finale."

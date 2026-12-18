@@ -1,0 +1,22 @@
+# API price table used by the per-episode cost ledger.
+# Prices change: check the vendor's pricing page and update these numbers.
+# Units: LLM in USD per 1M tokens; TTS in USD per 1M characters;
+# images in USD per image; video in USD per second.
+# Anything not listed is recorded with cost 0 and a warning in the ledger.
+checked_on: 2026-12-18
+
+llm:
+  anthropic:
+    claude-opus-5-5:   { input: 4.00, output: 20.00 }
+    claude-sonnet-5-5: { input: 2.00, output: 10.00 }
+    claude-haiku-5-5:  { input: 0.10, output: 0.50 }
+  # OpenAI-compatible endpoints. Free tiers are 0 here; set real prices if
+  # you move to a paid tier.
+  openai_compat:
+    default: { input: 0.0, output: 0.0 }
+  mock:
+    default: { input: 0.0, output: 0.0 }
+
+tts: {}      # filled in at step 3 (voice)
+image: {}    # filled in at step 4 (visuals)
+video: {}    # decided 2026-12-18: no paid video generation for now
