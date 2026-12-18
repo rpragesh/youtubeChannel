@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
 from .config import Settings
 from .costs import CostLedger
@@ -54,14 +56,42 @@ def cmd_script(args, s: Settings) -> int:
     writer = ScriptWriter(s, llm)
     print(f"Writing episode {args.number} ({args.lang}) with {llm.name}/{llm.model} ...")
     script, path = writer.write(args.number, args.lang, args.minutes)
+    _print_script_summary(script, path, s, args.number, args.lang)
+    return 0
+
+
+def _print_script_summary(script, path, s: Settings, number: int, lang: str) -> None:
     print(f"Saved {path}")
     print(f"  {script.title}: {len(script.segments)} segments, {script.total_sec / 60:.1f} min, {script.word_count} words, {len(script.shorts)} Shorts")
-    ledger = CostLedger.load(path.parent / "costs.json", args.number, args.lang)
+    ledger = CostLedger.load(path.parent / "costs.json", number, lang)
     print(f"  Cost so far for this episode: ${ledger.total_usd:.4f}")
     if script.review_flags:
         print("  Review flags:")
         for f in script.review_flags:
             print(f"   - {f}")
+
+
+def cmd_prompt(args, s: Settings) -> int:
+    from .providers.mock_llm import MockLLM
+    from .script.models import ScriptDraft
+    from .script.writer import ScriptWriter
+
+    system, user = ScriptWriter(s, MockLLM()).build_prompts(args.number, args.lang, args.minutes)
+    schema = json.dumps(ScriptDraft.model_json_schema(), indent=1, ensure_ascii=False)
+    print(system)
+    print("\nReply with ONE JSON object matching this JSON Schema, and nothing else:\n" + schema)
+    print("\n" + "=" * 70 + "\n")
+    print(user)
+    return 0
+
+
+def cmd_import(args, s: Settings) -> int:
+    from .providers.mock_llm import MockLLM
+    from .script.writer import ScriptWriter
+
+    draft = Path(args.draft) if args.draft else s.data_dir.parent / "drafts" / f"ep{args.number:03d}_{args.lang}.json"
+    script, path = ScriptWriter(s, MockLLM()).import_draft(args.number, args.lang, draft, args.author)
+    _print_script_summary(script, path, s, args.number, args.lang)
     return 0
 
 
@@ -102,6 +132,19 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--model", help="Override LLM_MODEL")
     sc.set_defaults(func=cmd_script)
 
+    pr = sub.add_parser("prompt", help="Print the script-writing prompt to paste into any chat assistant (free)")
+    pr.add_argument("number", type=int)
+    pr.add_argument("--lang", choices=["en", "hi"], default="en")
+    pr.add_argument("--minutes", type=float)
+    pr.set_defaults(func=cmd_prompt)
+
+    im = sub.add_parser("import", help="Build script.json from a hand-written draft (no API cost)")
+    im.add_argument("number", type=int)
+    im.add_argument("--lang", choices=["en", "hi"], default="en")
+    im.add_argument("--draft", help="Path to the draft JSON (default: drafts/epNNN_xx.json)")
+    im.add_argument("--author", default="manual", help="Who wrote it, recorded in the ledger")
+    im.set_defaults(func=cmd_import)
+
     c = sub.add_parser("costs", help="Show the cost ledger for an episode")
     c.add_argument("number", type=int)
     c.add_argument("--lang", choices=["en", "hi"], default="en")
@@ -113,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return args.func(args, Settings.from_env())
-    except (ProviderError, KeyError, ValueError) as e:
+    except (ProviderError, KeyError, ValueError, FileNotFoundError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 2
 

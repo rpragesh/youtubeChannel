@@ -1,0 +1,224 @@
+{
+  "title": "The Question That Began an Epic",
+  "scenes": [
+    {
+      "beat": "An arrow at the river",
+      "narration": "A river at dawn. Two birds in the reeds, lost in each other. Then, the hiss of an arrow. One bird falls. And the sage who saw it spoke words that the world would repeat for thousands of years.",
+      "image_prompt": "Close-up of a pair of grey Sarus cranes (krauncha birds) entwined among river reeds at dawn, an arrow frozen mid-flight toward them, mist on the water, golden first light",
+      "characters": [],
+      "mood": "tense",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "The hermitage on the Tamasa",
+      "narration": "Long before Ayodhya, long before Lanka, before a single arrow of the great war was fired, there was a quiet hermitage on the banks of the river Tamasa. There lived a sage named Valmiki. His days passed in study, penance and silence. But on this day, his silence was broken by a visitor who wandered freely between the worlds of gods and men, carrying a veena and news from everywhere: the divine sage Narada.",
+      "image_prompt": "A simple forest hermitage of thatch and timber beside a calm river, an elderly sage seated on a deerskin at the doorway, a second sage with a veena arriving down a sunlit path, morning light through tall trees, wide shot",
+      "characters": [
+        "valmiki",
+        "narada"
+      ],
+      "mood": "serene",
+      "camera": "pan_right"
+    },
+    {
+      "beat": "Valmiki's question",
+      "narration": "Valmiki had carried a question in his heart for a long time, and now he asked it. \"Tell me, great sage. Is there anyone in this world today who is truly virtuous? Someone brave, who knows what is right, who is grateful, who keeps his word no matter the cost? Someone who has conquered his anger, who envies no one, and yet whom even the gods fear when he is roused in battle?\"",
+      "image_prompt": "Two sages seated facing each other on grass mats outside a hermitage, the elder one leaning forward earnestly with an open hand, the other listening with a veena across his lap, dappled sunlight, medium shot",
+      "characters": [
+        "valmiki",
+        "narada"
+      ],
+      "mood": "reflective",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "Narada names Rama",
+      "narration": "Narada smiled. \"The qualities you ask for are rare,\" he said, \"and to find them all in one man is rarer still. But such a man lives. He was born in the royal line of Ikshvaku, and the world knows him as Rama.\"",
+      "image_prompt": "Close-up of a smiling celestial sage with a white beard and a veena, eyes bright, a soft halo of light behind him, leaves glowing in the background",
+      "characters": [
+        "narada"
+      ],
+      "mood": "joyful",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "A portrait of Rama",
+      "narration": "And Narada described him. A prince with skin dark as a rain cloud and eyes like lotus petals. Deep as the ocean, steady as the Himalayas. Patient as the earth itself, yet in battle, terrible as the fire at the end of time. A king loved by his people, who loved them in return.",
+      "image_prompt": "A vision in the clouds above the hermitage: a young dark-skinned prince standing tall with a great bow, the ocean on one side and snowy Himalayan peaks on the other, rain clouds lit by golden sunlight, majestic and serene",
+      "characters": [
+        "rama"
+      ],
+      "mood": "awe",
+      "camera": "pan_up"
+    },
+    {
+      "beat": "The whole story in a breath",
+      "narration": "Then, in a few short breaths, Narada told the whole story. A coronation that never happened. Fourteen years of exile in the forest. A beloved wife carried away by a demon king. An army of vanaras, a bridge across the sea, a war, and a homecoming. Valmiki listened without moving, as if every word were being carved into his heart.",
+      "image_prompt": "Glowing scenes rising like smoke from a small sacred fire between two seated sages: a forest path, a flying chariot, a bridge of stones across the ocean, a burning golden city, all faint and dreamlike, the listening sage's face lit by firelight",
+      "characters": [
+        "valmiki",
+        "narada"
+      ],
+      "mood": "mysterious",
+      "camera": "slow_zoom_out"
+    },
+    {
+      "beat": "Narada departs",
+      "narration": "Then Narada rose, blessed the sage, and was gone, back into the sky. Valmiki sat alone with the story. Something had awakened in him, though he did not yet know what.",
+      "image_prompt": "A celestial sage rising into a bright sky above the treetops, trailing light, while the elderly sage below watches from the hermitage doorway with folded hands",
+      "characters": [
+        "narada",
+        "valmiki"
+      ],
+      "mood": "awe",
+      "camera": "pan_up"
+    },
+    {
+      "beat": "Clear water, like a good mind",
+      "narration": "It was nearly midday. With his disciple Bharadwaja, Valmiki walked down to the Tamasa to bathe. At the edge of the water he stopped and gazed at it for a long time. \"Look how clear it is,\" he said softly. \"Clear and calm, like the mind of a good man.\"",
+      "image_prompt": "An elderly sage and a young disciple carrying a water pot and bark cloth standing at the edge of a crystal-clear river with smooth stones visible underwater, forest reflected on the calm surface, bright midday light",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "serene",
+      "camera": "pan_left"
+    },
+    {
+      "beat": "The two krauncha birds",
+      "narration": "Nearby, in the trees along the bank, a pair of krauncha birds sat together, calling softly to one another, wings brushing, lost in their love. Valmiki watched them, and for a moment the whole forest seemed to hold its breath.",
+      "image_prompt": "A pair of grey Sarus cranes with red heads standing close together on a riverside branch, necks curved toward each other, sunlight filtering through leaves, tender and peaceful",
+      "characters": [],
+      "mood": "tender",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "The hunter's arrow",
+      "narration": "Then, from the undergrowth, a hunter drew his bow. The arrow flew. The male bird dropped from the branch and fell to the sand. Above him, his mate circled, and circled, crying out in a voice of pure grief.",
+      "image_prompt": "A hunter half-hidden in dark undergrowth lowering his bow, in the distance a single crane falling from a branch toward the riverbank while its mate circles above with wings spread wide, no blood, dramatic backlight",
+      "characters": [],
+      "mood": "sorrowful",
+      "camera": "pan_right"
+    },
+    {
+      "beat": "Words of grief",
+      "narration": "Valmiki's heart broke at the sound. Pity and anger rose in him together, and before he could think, the words poured out: \"O hunter, may you never find rest for endless years, for you have killed one of this loving pair.\"",
+      "image_prompt": "The elderly sage at the riverbank with one hand raised toward the forest, face full of grief and anger, his disciple behind him startled, a lone crane circling in the sky above",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "furious",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "The birth of the shloka",
+      "narration": "Then the sage fell silent, shaken. What had he just said? He turned the words over in his mind. They had come out in perfect measure: four lines of eight syllables each, a rhythm that could be sung to the strings of a veena. Born of shoka, of grief, this new kind of verse would be called shloka.",
+      "image_prompt": "The sage sitting on a river stone in quiet wonder, eyes closed, faint glowing syllables of light rising from his lips and drifting over the water like fireflies",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "awe",
+      "camera": "slow_zoom_out"
+    },
+    {
+      "beat": "A restless mind",
+      "narration": "He bathed, returned to the hermitage, and sat down, but he could not stop thinking about the bird, and the verse, and the strange way the two had become one.",
+      "image_prompt": "Evening in the hermitage: the sage seated alone on a deerskin by a small oil lamp, lost in thought, a single grey feather resting on the ground before him",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "reflective",
+      "camera": "static"
+    },
+    {
+      "beat": "Brahma arrives",
+      "narration": "And then the hermitage filled with light. Brahma himself, creator of the worlds, stood before him. Valmiki bowed and offered him water and a seat, yet even then his mind kept returning to the bird, and he found himself reciting the verse again.",
+      "image_prompt": "A radiant four-faced creator god standing in the doorway of a humble hut, golden light flooding the room, the elderly sage bowing low with a water vessel in his hands",
+      "characters": [
+        "brahma",
+        "valmiki"
+      ],
+      "mood": "awe",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "Brahma's command",
+      "narration": "Brahma smiled. \"Do not wonder at it, Valmiki. It was by my will that these words came to you. Now tell the story of Rama, as Narada told it to you, in this very metre. Everything that is hidden, the deeds of Rama, the sorrow of Sita, what was said in secret, all of it will be revealed to you. And not one word you sing will be false.\"",
+      "image_prompt": "The four-faced creator god seated on a lotus seat inside the hermitage, one hand raised in blessing toward the kneeling sage, warm golden light and floating lotus petals",
+      "characters": [
+        "brahma",
+        "valmiki"
+      ],
+      "mood": "heroic",
+      "camera": "slow_zoom_in"
+    },
+    {
+      "beat": "The promise",
+      "narration": "Then he made a promise. \"As long as the mountains stand and the rivers flow upon this earth, so long will the story of Rama be told among people.\"",
+      "image_prompt": "Vast landscape at sunrise: snow-capped mountains and a great river winding across the plains of ancient India, a faint golden image of the creator god's blessing hand in the clouds",
+      "characters": [
+        "brahma"
+      ],
+      "mood": "triumphant",
+      "camera": "pan_left"
+    },
+    {
+      "beat": "The vision",
+      "narration": "Brahma vanished. Valmiki sat facing east on a seat of kusha grass, sipped water, and turned his mind inward. And there, as clearly as a fruit held in the palm of his hand, he saw it all: every smile, every tear, every footstep of Rama's life.",
+      "image_prompt": "The sage in deep meditation on kusha grass facing the rising sun, eyes closed, and around him in a great circle of soft light, ghostly glimpses of a royal city, a forest, an ocean and a battlefield",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "mysterious",
+      "camera": "slow_zoom_out"
+    },
+    {
+      "beat": "The first poem",
+      "narration": "Verse by verse, he began to sing. Twenty-four thousand verses in seven books: the Adi Kavya, the first poem. And the first poet was a man who simply could not look away from another creature's pain.",
+      "image_prompt": "The sage writing with a stylus on a stack of palm-leaf manuscripts by lamplight, many finished leaves piled beside him, a grey feather placed carefully on top",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "reflective",
+      "camera": "pan_right"
+    },
+    {
+      "beat": "The story still being told",
+      "narration": "Thousands of years later, that promise still holds. The rivers still flow, and the story is still being told, tonight, by you and me. So let us begin where Valmiki began: in a great city called Ayodhya, ruled by a king who had everything in the world, except the one thing he wanted most.",
+      "image_prompt": "Dusk over the river Tamasa, the hermitage glowing with lamplight, and far away on the horizon the golden towers of a great royal city catching the last light of the sun",
+      "characters": [
+        "valmiki"
+      ],
+      "mood": "reflective",
+      "camera": "slow_zoom_out"
+    }
+  ],
+  "lesson": "Great stories begin with compassion: Valmiki became the first poet the moment another creature's pain became his own.",
+  "shorts": [
+    {
+      "kind": "hook",
+      "scene_numbers": [
+        9,
+        10,
+        11
+      ],
+      "why": "The birds, the arrow and the curse: a complete, emotional moment that needs no context"
+    },
+    {
+      "kind": "dialogue",
+      "scene_numbers": [
+        15,
+        16
+      ],
+      "why": "Brahma's command and his promise that the story will last as long as the mountains"
+    },
+    {
+      "kind": "cliffhanger",
+      "scene_numbers": [
+        18,
+        19
+      ],
+      "why": "The first poem, then the turn toward Ayodhya and the childless king"
+    }
+  ],
+  "retelling_note": "You may have heard that Valmiki was once a robber named Ratnakara, who changed his life by chanting Rama's name. That beloved story comes from later traditions; Valmiki's own Ramayana does not tell it."
+}

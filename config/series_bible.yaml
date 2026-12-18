@@ -72,9 +72,9 @@ visual_style:
     text, letters, watermark, logo, modern clothing, modern objects,
     photorealistic faces, gore, blood splatter, nudity, distorted hands,
     extra limbs, cartoon, anime, 3D render look
+  # Added to the opening and closing image of every episode.
   motif: >
-    A single glowing oil lamp (diya) placed somewhere in the opening and
-    closing image of every episode.
+    a single small glowing oil lamp (diya) somewhere in the scene
   # Fixed images for the signature segments (same every episode).
   intro_image: >
     a single glowing oil lamp (diya) on the stone step of an ancient river

@@ -9,7 +9,7 @@ reviews every episode before it goes public.
 | Step | What | State |
 |---|---|---|
 | 1 | Episode planner: master list across all 7 Kandas | Done: 92 episodes in `data/episodes.yaml` |
-| 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` |
+| 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` (API) or `ramayana import N` (free). Episode 1 English draft written |
 | 3 | Voice (TTS) | Interface only |
 | 4 | Visuals (images + free pan/zoom) | Interface only |
 | 5-10 | Captions, assembly, Shorts, metadata, upload, scheduler | Not started |
@@ -31,6 +31,20 @@ To use a free model instead, set `LLM_PROVIDER=openai_compat` and point
 
 **This repository is public.** `.env` is git-ignored; never commit keys.
 
+## Free path: no API bill
+
+The Claude API is billed separately from a Claude chat plan. To write
+scripts at no extra cost, write them in a chat instead and import them:
+
+```bash
+ramayana prompt 1 > prompt.txt        # the exact prompt + JSON schema the API would get
+# paste it into Claude (or any chat assistant), save the JSON reply as drafts/ep001_en.json
+ramayana import 1                     # validates it and builds output/ep001_en/script.json at $0
+```
+
+Drafts in `drafts/` are committed, so each episode's text is reviewed in a
+PR like code. `drafts/ep001_en.json` (episode 1, English) was written this way.
+
 ## Commands
 
 ```bash
@@ -40,6 +54,8 @@ ramayana validate                 # check the plan against the character sheet
 ramayana script 1                 # write episode 1 in English -> output/ep001_en/script.json
 ramayana script 1 --lang hi       # Hindi narration (image prompts stay English)
 ramayana script 1 --provider mock # dry run, no API call
+ramayana prompt 1                 # print the prompt for the free path
+ramayana import 1                 # build script.json from drafts/ep001_en.json
 ramayana costs 1                  # per-episode API spend
 ```
 

@@ -35,6 +35,10 @@ episodes:
   characters: [valmiki, narada, brahma]
   hook: "A bird falls from the sky, and a sage's grief becomes the world's first poem."
   ending: reflection
+  notes: >
+    The legend that Valmiki was once the robber Ratnakara, reformed by
+    chanting Rama's name, comes from later traditions (e.g. the Adhyatma
+    Ramayana and folk retellings), not from Valmiki's Ramayana itself.
 
 - number: 2
   kanda: bala
