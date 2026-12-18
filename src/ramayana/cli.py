@@ -1,0 +1,122 @@
+"""Command line: `ramayana --help`."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .config import Settings
+from .costs import CostLedger
+from .planner.episodes import KANDA_NAMES, get_episode, load_episodes, validate_episodes
+from .providers import ProviderError, get_llm
+
+
+def cmd_episodes(args, s: Settings) -> int:
+    eps = load_episodes(s.data_dir)
+    if args.kanda:
+        eps = [e for e in eps if e.kanda == args.kanda]
+    current = None
+    for e in eps:
+        if e.kanda != current:
+            current = e.kanda
+            en, hi = KANDA_NAMES[e.kanda]
+            print(f"\n{en} / {hi}")
+        flag = "  [review]" if e.review else ""
+        title = e.title_hi if args.lang == "hi" else e.title
+        print(f"  {e.number:3d}. {title}{flag}")
+    return 0
+
+
+def cmd_show(args, s: Settings) -> int:
+    e = get_episode(load_episodes(s.data_dir), args.number)
+    print(f"Episode {e.number}: {e.title} / {e.title_hi}  ({e.kanda_name})")
+    print(f"\nBeat: {' '.join(e.beat.split())}")
+    print(f"\nHook: {e.hook}\nEnding: {e.ending}\nCharacters: {', '.join(e.characters)}")
+    if e.notes:
+        print(f"\nRetelling notes: {' '.join(e.notes.split())}")
+    if e.review:
+        print(f"\nReview: {' '.join(e.review.split())}")
+    return 0
+
+
+def cmd_validate(args, s: Settings) -> int:
+    problems = validate_episodes(load_episodes(s.data_dir), s.config_dir)
+    for p in problems:
+        print("-", p)
+    print("OK" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
+def cmd_script(args, s: Settings) -> int:
+    from .script.writer import ScriptWriter
+
+    llm = get_llm(s, provider=args.provider, model=args.model)
+    writer = ScriptWriter(s, llm)
+    print(f"Writing episode {args.number} ({args.lang}) with {llm.name}/{llm.model} ...")
+    script, path = writer.write(args.number, args.lang, args.minutes)
+    print(f"Saved {path}")
+    print(f"  {script.title}: {len(script.segments)} segments, {script.total_sec / 60:.1f} min, {script.word_count} words, {len(script.shorts)} Shorts")
+    ledger = CostLedger.load(path.parent / "costs.json", args.number, args.lang)
+    print(f"  Cost so far for this episode: ${ledger.total_usd:.4f}")
+    if script.review_flags:
+        print("  Review flags:")
+        for f in script.review_flags:
+            print(f"   - {f}")
+    return 0
+
+
+def cmd_costs(args, s: Settings) -> int:
+    path = s.episode_dir(args.number, args.lang) / "costs.json"
+    if not path.exists():
+        print(f"No costs recorded yet at {path}")
+        return 1
+    ledger = CostLedger.load(path, args.number, args.lang)
+    for e in ledger.entries:
+        print(f"{e.at}  {e.step:8s} {e.provider}/{e.model}  ${e.cost_usd:.4f}  {e.usage}  {e.note}")
+    print(f"By step: {ledger.by_step()}")
+    print(f"Total: ${ledger.total_usd:.4f}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="ramayana", description="Ramayana channel pipeline")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    e = sub.add_parser("episodes", help="List the master episode plan")
+    e.add_argument("--kanda", choices=list(KANDA_NAMES))
+    e.add_argument("--lang", choices=["en", "hi"], default="en")
+    e.set_defaults(func=cmd_episodes)
+
+    sh = sub.add_parser("show", help="Show one episode's plan")
+    sh.add_argument("number", type=int)
+    sh.set_defaults(func=cmd_show)
+
+    v = sub.add_parser("validate", help="Check the episode list against the character sheet")
+    v.set_defaults(func=cmd_validate)
+
+    sc = sub.add_parser("script", help="Write the scene-by-scene script for one episode")
+    sc.add_argument("number", type=int)
+    sc.add_argument("--lang", choices=["en", "hi"], default="en")
+    sc.add_argument("--minutes", type=float, help="Target runtime (default from the series bible)")
+    sc.add_argument("--provider", help="Override LLM_PROVIDER (anthropic | openai_compat | mock)")
+    sc.add_argument("--model", help="Override LLM_MODEL")
+    sc.set_defaults(func=cmd_script)
+
+    c = sub.add_parser("costs", help="Show the cost ledger for an episode")
+    c.add_argument("number", type=int)
+    c.add_argument("--lang", choices=["en", "hi"], default="en")
+    c.set_defaults(func=cmd_costs)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args, Settings.from_env())
+    except (ProviderError, KeyError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

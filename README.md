@@ -1,3 +1,93 @@
-# The Katha Vachak
+# The Katha Vachak: Ramayana pipeline
 
-Pipeline for a faceless YouTube storytelling channel, starting with a Ramayana series.
+A mostly automated pipeline for a faceless YouTube series that retells the
+Valmiki Ramayana, one episode at a time, in English and Hindi. A human
+reviews every episode before it goes public.
+
+## Status
+
+| Step | What | State |
+|---|---|---|
+| 1 | Episode planner: master list across all 7 Kandas | Done: 92 episodes in `data/episodes.yaml` |
+| 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` |
+| 3 | Voice (TTS) | Interface only |
+| 4 | Visuals (images + free pan/zoom) | Interface only |
+| 5-10 | Captions, assembly, Shorts, metadata, upload, scheduler | Not started |
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env      # then fill in a key (see below)
+pytest                    # runs fully offline
+```
+
+Script writing uses Claude by default. Either run `ant auth login` once
+(browser sign-in, no key to copy) or put `ANTHROPIC_API_KEY=` in `.env`.
+To use a free model instead, set `LLM_PROVIDER=openai_compat` and point
+`OPENAI_COMPAT_BASE_URL` at Gemini's free tier, Groq, or a local Ollama.
+`LLM_PROVIDER=mock` runs everything with placeholder text and no key.
+
+**This repository is public.** `.env` is git-ignored; never commit keys.
+
+## Commands
+
+```bash
+ramayana episodes                 # the whole plan, by Kanda (--lang hi for Hindi titles)
+ramayana show 10                  # one episode's beat, hook, notes, review flags
+ramayana validate                 # check the plan against the character sheet
+ramayana script 1                 # write episode 1 in English -> output/ep001_en/script.json
+ramayana script 1 --lang hi       # Hindi narration (image prompts stay English)
+ramayana script 1 --provider mock # dry run, no API call
+ramayana costs 1                  # per-episode API spend
+```
+
+## What's where
+
+- `config/series_bible.yaml`: tone, structure, signature lines (intro, title
+  card, lesson, outro), the locked art style. Edit creative rules here.
+- `config/characters.yaml`: fixed look for every character, pasted into
+  every image prompt so characters stay consistent.
+- `config/pricing.yaml`: API prices for the cost ledger. Prices change;
+  update them when you change vendors.
+- `data/episodes.yaml`: the master episode list (step 1).
+- `src/ramayana/providers/`: swappable LLM / TTS / image / video interfaces.
+- `src/ramayana/script/`: the script writer (step 2).
+- `output/epNNN_xx/`: generated files per episode and language
+  (`script.json`, `costs.json`). Git-ignored.
+
+## The script file
+
+`script.json` is a timeline of segments. The writer inserts the fixed
+signature segments so they never drift:
+
+`hook` (cold open) → `intro` line → `title_card` → `story` scenes →
+`closing` (cliffhanger or reflection) → `lesson` → `outro`
+
+Each segment has the narration, an English scene description, a
+`full_image_prompt` (scene + character looks + locked style + diya motif),
+a negative prompt, mood, camera move for pan/zoom, duration and start time
+(estimated from speaking rate). `shorts` lists 2-3 moments for 9:16 clips.
+`review_flags` lists anything a human should check, and `status` stays
+`draft` until you approve it.
+
+If a draft lands outside 6-10 minutes, the writer asks the model for one
+revision and records both calls in the cost ledger.
+
+## Policy and risk notes
+
+- **Inauthentic content:** narrated slideshows are exactly what YouTube's
+  policy targets. What protects the channel is original, strong writing, a
+  consistent original art style, and your real review and edits of each
+  script. Don't publish scripts unedited, and don't batch-publish.
+- **Sensitive episodes:** entries with `review:` (Ahalya, Shurpanakha,
+  Vali, the fire ordeal, and the whole Uttara Kanda, especially Shambuka)
+  need your judgement before they go out.
+- **Retellings:** narration follows Valmiki. Where viewers expect the TV or
+  Ramcharitmanas version (Lakshmana rekha, Ahalya as stone, Shabari's
+  berries), the script adds one line saying so.
+- **Art style:** prompts never name living artists, studios, TV shows or
+  comic brands.
+- **Not made for kids**, synthetic-media disclosure on upload, uploads as
+  private: handled at the upload step (9).

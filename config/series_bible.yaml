@@ -1,0 +1,92 @@
+# Series bible: the fixed creative rules every episode is written from.
+# The script writer sends this whole file to the LLM, so edit it here
+# rather than in code. Keep it short and concrete: every line costs tokens
+# on every script.
+
+channel:
+  name: "The Katha Vachak"        # YouTube channel; will host other series later
+
+series:
+  name: "Ramayana: The Eternal Epic"          # working title, change freely
+  name_hi: "रामायण: अमर गाथा"
+  audience: >
+    Teens and adults who love mythology, history and epic stories.
+    NOT made for kids: mature, cinematic, reverent storytelling.
+  source: >
+    Valmiki Ramayana is the primary source. Stay faithful to its events and
+    characters. When a popular retelling (Tulsidas' Ramcharitmanas, Kamba
+    Ramayanam, TV serials, folk tradition) tells a scene differently, keep
+    Valmiki's version in the narration and mention the difference briefly
+    only when viewers are likely to expect the other version.
+  reverence: >
+    Treat the story and its characters with reverence. No mockery, no
+    modern slang, no jokes at the characters' expense, no invented plot
+    twists, no invented dialogue that changes a character's meaning.
+    Villains are powerful and complex, never cartoonish.
+
+tone:
+  voice: >
+    A cinematic storyteller: warm and dramatic, like a grandparent telling
+    an epic by firelight, but with movie pacing. Short sentences in action
+    scenes, slower and lyrical in emotional ones. Speak to the viewer
+    directly now and then ("Imagine...", "Listen closely...").
+  avoid:
+    - Lists, bullet-point style narration or "fun facts" tone
+    - Modern idioms and slang
+    - Over-explaining. Trust the audience.
+    - Repeating the same adjectives across episodes (golden, mighty, divine)
+
+structure:
+  episode_minutes: [6, 10]          # target runtime range
+  target_minutes: 8
+  scene_seconds: [12, 40]           # one image per scene, so keep scenes short
+  # Signature elements. The code inserts these exactly, so they never drift.
+  intro_line:
+    en: "Thousands of years ago, a sage sang a story that has never stopped being told. This is the Ramayana."
+    hi: "हज़ारों साल पहले, एक ऋषि ने एक ऐसी कथा गाई जो आज तक कही जा रही है। यह है रामायण।"
+  title_card:
+    en: "Episode {number}: {title}"
+    hi: "भाग {number}: {title}"
+  lesson_intro:
+    en: "The lesson from this episode:"
+    hi: "इस भाग की सीख:"
+  outro_line:
+    en: "I am your Katha Vachak. The story continues in the next episode."
+    hi: "मैं हूँ आपका कथा वाचक। कथा अगले भाग में जारी रहेगी।"
+  every_episode_has:
+    - "A hook in the first 15 seconds: a vivid moment or question, not a summary"
+    - "One complete story beat with rising tension"
+    - "A cliffhanger or a quiet reflection at the end"
+    - "A one-line 'lesson from this episode' that grows out of the story, never preachy"
+
+visual_style:
+  # Appended to every image prompt by code. The LLM only writes the scene.
+  # Do not name living artists, studios, TV shows or comic brands here
+  # (copyright and policy risk); describe the look instead.
+  style_prompt: >
+    Indian miniature painting fused with cinematic digital art, rich gold
+    leaf accents, deep lapis blues and vermilion, intricate temple
+    architecture, soft volumetric light, painterly texture, dramatic
+    composition, 16:9, highly detailed, no text, no watermark
+  negative_prompt: >
+    text, letters, watermark, logo, modern clothing, modern objects,
+    photorealistic faces, gore, blood splatter, nudity, distorted hands,
+    extra limbs, cartoon, anime, 3D render look
+  motif: >
+    A single glowing oil lamp (diya) placed somewhere in the opening and
+    closing image of every episode.
+  # Fixed images for the signature segments (same every episode).
+  intro_image: >
+    a single glowing oil lamp (diya) on the stone step of an ancient river
+    ghat at dusk, palm-leaf manuscripts beside it, mist over the water,
+    distant temple spires
+  lesson_image: >
+    a single glowing oil lamp (diya) beside an open palm-leaf manuscript on
+    a carved wooden stand, warm light, dark background
+  outro_image: >
+    a single oil lamp (diya) flame flickering in the dark, smoke curling
+    upward into a starry sky over a temple silhouette
+  content_rules:
+    - "Battles are shown through movement, light and weapons meeting, never gore"
+    - "Divine beings are depicted respectfully and fully clothed in traditional attire"
+    - "Same character, same look: use the character sheet descriptions exactly"
