@@ -18,12 +18,12 @@ SUPPORTED_LANGUAGES = ("en", "hi")
 LANGUAGE_NAMES = {"en": "English", "hi": "Hindi"}
 
 # (provider, voice) per language. For indic_parler the "voice" is a speaker
-# description; naming one of its trained speakers (Rohit, Divya...) keeps it steady.
+# description; naming one of its trained speakers (Divya, Rohit...) keeps it steady.
 DEFAULT_TTS = {
     "en": ("kokoro", "af_heart"),
     "hi": (
         "indic_parler",
-        "Rohit speaks with a deep, warm and expressive voice at a slightly slow, storytelling pace. "
+        "Divya speaks with a warm, mature and expressive voice at a slightly slow, storytelling pace. "
         "The recording is very clear and close-up, with no background noise.",
     ),
 }
