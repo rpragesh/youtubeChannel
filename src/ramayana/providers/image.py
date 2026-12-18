@@ -12,6 +12,7 @@ import os
 import shutil
 import struct
 import subprocess
+import sys
 import zlib
 from pathlib import Path
 
@@ -42,12 +43,31 @@ def _is_download_error(text: str) -> bool:
     return any(sig in text for sig in _DOWNLOAD_ERRORS)
 
 
+def _run_live(cmd: list[str], env: dict, echo: bool = True) -> tuple[int, str]:
+    """Run a command, showing its output live (download and step progress
+    bars) while also keeping it, so errors can be reported afterwards."""
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+    chunks: list[bytes] = []
+    assert proc.stdout is not None
+    while True:
+        chunk = proc.stdout.read1(4096) if hasattr(proc.stdout, "read1") else proc.stdout.read(4096)
+        if not chunk:
+            break
+        chunks.append(chunk)
+        if echo:
+            sys.stdout.buffer.write(chunk)
+            sys.stdout.buffer.flush()
+    proc.wait()
+    return proc.returncode, b"".join(chunks).decode("utf-8", "replace")
+
+
 class MfluxZImage(ImageProvider):
     name = "mflux_zimage"
     model = "z-image-turbo"
     command = "mflux-generate-z-image-turbo"
 
     retries = 1  # extra attempts after a failed model download
+    show_progress = True  # print mflux's own progress (first-run download, steps)
 
     def __init__(self, quantize: str = "4", steps: int = 8, low_ram: bool = False, extra_args: str = ""):
         exe = shutil.which(self.command)
@@ -74,10 +94,9 @@ class MfluxZImage(ImageProvider):
             cmd.append("--low-ram")
         cmd += self.extra_args
         for attempt in range(self.retries + 1):
-            proc = subprocess.run(cmd, capture_output=True, text=True, env=_hf_env())
-            if proc.returncode == 0 and out_path.exists():
+            returncode, output = _run_live(cmd, _hf_env(), echo=self.show_progress)
+            if returncode == 0 and out_path.exists():
                 break
-            output = (proc.stderr or "") + (proc.stdout or "")
             tail = "\n".join(output.strip().splitlines()[-8:])
             if not _is_download_error(output):
                 raise ProviderError(f"mflux failed for {out_path.name}:\n{tail}")
