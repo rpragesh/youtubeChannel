@@ -17,3 +17,7 @@ venv/
 .pytest_cache/
 build/
 dist/
+
+# Licensed music stays local
+music/*
+!music/tracks.example.yaml
