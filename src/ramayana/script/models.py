@@ -64,6 +64,7 @@ class Segment(BaseModel):
     camera: Camera
     duration_sec: float
     start_sec: float
+    audio_file: str = ""              # set by the voice step (relative to the episode folder)
 
 
 class Short(BaseModel):

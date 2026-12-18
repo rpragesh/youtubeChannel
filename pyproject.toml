@@ -17,6 +17,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# Step 3, English narration (Kokoro). Also needs: brew install espeak-ng
+voice = ["kokoro>=0.9.4", "soundfile", "numpy"]
+# Step 3, Hindi narration (AI4Bharat Indic Parler-TTS)
+hindi = ["parler-tts @ git+https://github.com/huggingface/parler-tts.git", "transformers", "torch", "numpy"]
 
 [project.scripts]
 ramayana = "ramayana.cli:main"

@@ -10,7 +10,7 @@ reviews every episode before it goes public.
 |---|---|---|
 | 1 | Episode planner: master list across all 7 Kandas | Done: 92 episodes in `data/episodes.yaml` |
 | 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` (API) or `ramayana import N` (free). Episode 1 English draft written |
-| 3 | Voice (TTS) | Interface only |
+| 3 | Voice (TTS) | Done: `ramayana voice N` (free, local: Kokoro for English, Indic Parler-TTS for Hindi) |
 | 4 | Visuals (images + free pan/zoom) | Interface only |
 | 5-10 | Captions, assembly, Shorts, metadata, upload, scheduler | Not started |
 
@@ -45,6 +45,29 @@ ramayana import 1                     # validates it and builds output/ep001_en/
 Drafts in `drafts/` are committed, so each episode's text is reviewed in a
 PR like code. `drafts/ep001_en.json` (episode 1, English) was written this way.
 
+## Narrator voice (step 3)
+
+Free and local; model weights download from Hugging Face on first use.
+
+```bash
+brew install espeak-ng            # needed by Kokoro
+pip install -e ".[voice]"         # English (Kokoro, Apache 2.0)
+pip install -e ".[hindi]"         # Hindi (Indic Parler-TTS, Apache 2.0)
+
+ramayana voice-samples            # same paragraph in 7 English voices -> output/voice_samples/
+ramayana voice 1                  # narrate episode 1 -> output/ep001_en/narration.wav
+```
+
+`ramayana voice` writes one WAV per segment plus `narration.wav`, then puts
+the real measured timings back into `script.json`. Unchanged segments are
+reused, so after editing one line only that line is re-recorded.
+Mispronounced names: add a respelling to `config/pronunciation.yaml`.
+
+Licences: Kokoro and Indic Parler-TTS are Apache 2.0 (commercial use OK).
+Deliberately not used: Coqui XTTS-v2 and Meta MMS (non-commercial
+licences), edge-tts and macOS system voices (no clear commercial
+permission).
+
 ## Commands
 
 ```bash
@@ -56,6 +79,8 @@ ramayana script 1 --lang hi       # Hindi narration (image prompts stay English)
 ramayana script 1 --provider mock # dry run, no API call
 ramayana prompt 1                 # print the prompt for the free path
 ramayana import 1                 # build script.json from drafts/ep001_en.json
+ramayana voice 1                  # narrate episode 1 (free, local)
+ramayana voice-samples            # compare narrator voices
 ramayana costs 1                  # per-episode API spend
 ```
 

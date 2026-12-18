@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..config import Settings
-from .base import LLMProvider, ProviderError
+from .base import LLMProvider, ProviderError, TTSProvider
 
 
 def get_llm(settings: Settings, provider: str | None = None, model: str | None = None) -> LLMProvider:
@@ -22,3 +22,17 @@ def get_llm(settings: Settings, provider: str | None = None, model: str | None =
 
         return MockLLM()
     raise ProviderError(f"Unknown LLM provider '{provider}'. Use anthropic, openai_compat or mock.")
+
+
+def get_tts(settings: Settings, language: str, provider: str | None = None, voice: str | None = None) -> TTSProvider:
+    """One fixed narrator per language, chosen in .env (TTS_PROVIDER_EN / TTS_VOICE_EN etc.)."""
+    from .tts import IndicParlerTTS, KokoroTTS, MockTTS
+
+    provider = provider or settings.tts_provider(language)
+    if provider == "kokoro":
+        return KokoroTTS(voice=voice or settings.tts_voice(language), language=language, speed=settings.tts_speed)
+    if provider == "indic_parler":
+        return IndicParlerTTS(description=voice or settings.tts_voice(language))
+    if provider == "mock":
+        return MockTTS()
+    raise ProviderError(f"Unknown TTS provider '{provider}'. Use kokoro, indic_parler or mock.")
