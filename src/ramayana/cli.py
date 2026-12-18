@@ -167,21 +167,41 @@ def cmd_preview(args, s: Settings) -> int:
     return 0
 
 
+def cmd_captions(args, s: Settings) -> int:
+    from .captions import make_captions
+
+    out = make_captions(s, args.number, args.lang, aligner=None if args.rough else "auto")
+    print(f"Captions: {out}")
+    return 0
+
+
+def cmd_assemble(args, s: Settings) -> int:
+    from .assemble import assemble
+
+    out = assemble(s, args.number, args.lang, music=args.music)
+    print(f"Final video: {out}")
+    return 0
+
+
 def cmd_make(args, s: Settings) -> int:
-    """Everything after the script, in order: voice, images, motion, preview."""
+    """Everything after the script, in order: voice, captions, images, motion, final video."""
+    from .assemble import assemble
+    from .captions import make_captions
     from .providers import get_image, get_tts
-    from .visuals import make_clips, make_images, make_preview
+    from .visuals import make_clips, make_images
     from .voice import narrate
 
     n, lang = args.number, args.lang
-    print(f"[1/4] Voice ...")
+    print("[1/5] Voice ...")
     narrate(s, get_tts(s, lang), n, lang)
-    print(f"[2/4] Images (the slow part) ...")
+    print("[2/5] Captions ...")
+    make_captions(s, n, lang)
+    print("[3/5] Images (the slow part) ...")
     make_images(s, get_image(s), n, lang, redo=_parse_redo(args.redo))
-    print(f"[3/4] Pan/zoom clips ...")
+    print("[4/5] Pan/zoom clips ...")
     make_clips(s, n, lang)
-    print(f"[4/4] Preview video ...")
-    out = make_preview(s, n, lang)
+    print("[5/5] Final video ...")
+    out = assemble(s, n, lang, music=args.music)
     print(f"Done! Watch: {out}")
     return 0
 
@@ -268,10 +288,23 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--lang", choices=["en", "hi"], default="en")
     pv.set_defaults(func=cmd_preview)
 
-    mk = sub.add_parser("make", help="Voice + images + motion + preview in one go")
+    ca = sub.add_parser("captions", help="Word-timed captions + title/lesson/outro cards (captions.ass)")
+    ca.add_argument("number", type=int)
+    ca.add_argument("--lang", choices=["en", "hi"], default="en")
+    ca.add_argument("--rough", action="store_true", help="Skip Whisper; spread words evenly")
+    ca.set_defaults(func=cmd_captions)
+
+    asm = sub.add_parser("assemble", help="Build final.mp4: clips + captions + narration + ducked music")
+    asm.add_argument("number", type=int)
+    asm.add_argument("--lang", choices=["en", "hi"], default="en")
+    asm.add_argument("--music", help="'none', or a music file (default: pick from music/tracks.yaml)")
+    asm.set_defaults(func=cmd_assemble)
+
+    mk = sub.add_parser("make", help="Voice + captions + images + motion + final video in one go")
     mk.add_argument("number", type=int)
     mk.add_argument("--lang", choices=["en", "hi"], default="en")
     mk.add_argument("--redo", help="Re-roll these segment images, e.g. --redo 5,7")
+    mk.add_argument("--music", help="'none', or a music file (default: pick from music/tracks.yaml)")
     mk.set_defaults(func=cmd_make)
 
     c = sub.add_parser("costs", help="Show the cost ledger for an episode")

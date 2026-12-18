@@ -12,7 +12,9 @@ reviews every episode before it goes public.
 | 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` (API) or `ramayana import N` (free). Episode 1 English draft written |
 | 3 | Voice (TTS) | Done: `ramayana voice N` (free, local: Kokoro for English, Indic Parler-TTS for Hindi) |
 | 4 | Visuals (images + free pan/zoom) | Done: `ramayana images N`, `motion N`, `preview N` (or `make N` for all) |
-| 5-10 | Captions, assembly, Shorts, metadata, upload, scheduler | Not started |
+| 5 | Captions + on-screen cards | Done: `ramayana captions N` (mlx-whisper word timing) |
+| 6 | Assembly: music with ducking, final.mp4 | Done: `ramayana assemble N` |
+| 7-10 | Shorts, metadata, upload, scheduler | Not started |
 
 ## Setup
 
@@ -85,6 +87,13 @@ brew install ffmpeg uv
 uv tool install mflux          # then open a NEW Terminal window
 ```
 
+The first image downloads the Z-Image model from Hugging Face (several GB),
+so it takes a while before anything appears. The pipeline turns off
+Hugging Face's "xet" downloader for mflux (`HF_HUB_DISABLE_XET=1`) because it
+can fail with `CAS Client Error ... error decoding response body`, and it
+retries a failed download once. If the download still fails, run the same
+command again: finished parts are kept.
+
 Make a whole episode after the script (voice, images, motion, preview):
 
 ```bash
@@ -104,6 +113,38 @@ The first image run downloads the model (several GB). Defaults suit a 16 GB
 Mac (4-bit weights, low-RAM mode); see `.env.example` to change them.
 The preview has no captions, music or title text yet (steps 5-6).
 
+## Captions, music and the final video (steps 5-6)
+
+One-time setup:
+
+```bash
+cd ~/AI/youtube/youtubeChannel && source .venv/bin/activate
+git pull
+pip install -e ".[captions]"          # mlx-whisper, for exact word timing
+cp music/tracks.example.yaml music/tracks.yaml
+```
+
+Music: in YouTube Studio open **Audio library**, filter **Attribution not
+required**, download 2-4 tracks (calm/reflective and epic/tense), put the
+files in the `music/` folder, and edit `music/tracks.yaml` so each entry's
+`file:` matches a file name. Each episode picks the track whose moods fit
+its scenes. The `music/` folder never goes to GitHub.
+
+Make the finished episode:
+
+```bash
+ramayana make 1                       # voice, captions, images, motion, final video
+open output/ep001_en/final.mp4
+```
+
+If images already exist they are reused, so this is quick the second time.
+`ramayana make 1 --music none` skips music. `output/ep001_en/credits.txt`
+holds any music credit to paste into the description.
+
+Music risk: only use tracks you have a clear licence for. Film/TV songs,
+bhajan recordings and many "free music" site tracks trigger Content ID
+claims that send your ad revenue to someone else.
+
 ## Commands
 
 ```bash
@@ -119,8 +160,10 @@ ramayana voice 1                  # narrate episode 1 (free, local)
 ramayana voice-samples            # compare narrator voices
 ramayana images 1 [--redo 5,7]    # one still per segment
 ramayana motion 1                 # pan/zoom clips
-ramayana preview 1                # rough-cut preview.mp4
-ramayana make 1                   # voice + images + motion + preview
+ramayana preview 1                # rough-cut preview.mp4 (no captions/music)
+ramayana captions 1               # word-timed captions + title/lesson/outro cards
+ramayana assemble 1               # final.mp4 with captions and ducked music
+ramayana make 1                   # voice + captions + images + motion + final.mp4
 ramayana costs 1                  # per-episode API spend
 ```
 

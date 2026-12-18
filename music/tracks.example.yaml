@@ -1,0 +1,29 @@
+# Copy this file to music/tracks.yaml and list the tracks you downloaded.
+# Put the audio files in this music/ folder. Everything in music/ except this
+# example is git-ignored, so licensed audio never goes into the public repo.
+#
+# WHERE TO GET MUSIC SAFELY
+#   YouTube Studio -> Audio library -> filter "Attribution not required".
+#   Good searches: "cinematic", "ambient", "inspirational", "Indian", "dramatic".
+#   These are cleared for monetised YouTube videos.
+# AVOID: film/TV soundtracks, bhajan or devotional recordings, and "free music"
+#   sites whose tracks may be registered with Content ID by the uploader.
+#
+# The episode picks the track whose moods best match its scenes. Moods:
+#   serene joyful tender mysterious ominous tense sorrowful heroic furious
+#   awe triumphant reflective
+tracks:
+  - file: music/example-calm.mp3
+    title: "Example Calm Track"
+    artist: "Artist name"
+    source: "YouTube Audio Library"
+    license: "YouTube Audio Library, attribution not required"
+    attribution: ""        # paste the exact credit line here if the track requires one
+    moods: [serene, reflective, tender, awe]
+  - file: music/example-epic.mp3
+    title: "Example Epic Track"
+    artist: "Artist name"
+    source: "YouTube Audio Library"
+    license: "YouTube Audio Library, attribution not required"
+    attribution: ""
+    moods: [heroic, tense, furious, triumphant, ominous]
