@@ -11,7 +11,7 @@ reviews every episode before it goes public.
 | 1 | Episode planner: master list across all 7 Kandas | Done: 92 episodes in `data/episodes.yaml` |
 | 2 | Script writer: scene-by-scene JSON | Done: `ramayana script N` (API) or `ramayana import N` (free). Episode 1 English draft written |
 | 3 | Voice (TTS) | Done: `ramayana voice N` (free, local: Kokoro for English, Indic Parler-TTS for Hindi) |
-| 4 | Visuals (images + free pan/zoom) | Interface only |
+| 4 | Visuals (images + free pan/zoom) | Done: `ramayana images N`, `motion N`, `preview N` (or `make N` for all) |
 | 5-10 | Captions, assembly, Shorts, metadata, upload, scheduler | Not started |
 
 ## Setup
@@ -75,6 +75,35 @@ Deliberately not used: Coqui XTTS-v2 and Meta MMS (non-commercial
 licences), edge-tts and macOS system voices (no clear commercial
 permission).
 
+## Visuals (step 4)
+
+Free and local. Images come from **Z-Image Turbo** (Apache 2.0) through
+**mflux** on Apple Silicon; motion is ffmpeg pan/zoom. Install once:
+
+```bash
+brew install ffmpeg uv
+uv tool install mflux          # then open a NEW Terminal window
+```
+
+Make a whole episode after the script (voice, images, motion, preview):
+
+```bash
+cd ~/AI/youtube/youtubeChannel && source .venv/bin/activate
+ramayana import 1
+ramayana make 1                # slow: ~1-2 min per image, ~20 images
+open output/ep001_en/preview.mp4
+```
+
+Or step by step: `ramayana images 1`, `ramayana motion 1`,
+`ramayana preview 1`. Don't like a picture? Look in
+`output/ep001_en/images/`, note the number (`seg_05.png` is 5) and re-roll
+it with a new seed: `ramayana images 1 --redo 5` (several: `--redo 5,7,12`),
+then `ramayana motion 1 && ramayana preview 1`.
+
+The first image run downloads the model (several GB). Defaults suit a 16 GB
+Mac (4-bit weights, low-RAM mode); see `.env.example` to change them.
+The preview has no captions, music or title text yet (steps 5-6).
+
 ## Commands
 
 ```bash
@@ -88,6 +117,10 @@ ramayana prompt 1                 # print the prompt for the free path
 ramayana import 1                 # build script.json from drafts/ep001_en.json
 ramayana voice 1                  # narrate episode 1 (free, local)
 ramayana voice-samples            # compare narrator voices
+ramayana images 1 [--redo 5,7]    # one still per segment
+ramayana motion 1                 # pan/zoom clips
+ramayana preview 1                # rough-cut preview.mp4
+ramayana make 1                   # voice + images + motion + preview
 ramayana costs 1                  # per-episode API spend
 ```
 
