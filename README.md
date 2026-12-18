@@ -16,8 +16,11 @@ reviews every episode before it goes public.
 
 ## Setup
 
+Use **Python 3.10 to 3.12** (the voice libraries don't support 3.13 yet).
+On a Mac: `brew install python@3.12`, then:
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env      # then fill in a key (see below)
 pytest                    # runs fully offline
@@ -62,6 +65,10 @@ ramayana voice 1                  # narrate episode 1 -> output/ep001_en/narrati
 the real measured timings back into `script.json`. Unchanged segments are
 reused, so after editing one line only that line is re-recorded.
 Mispronounced names: add a respelling to `config/pronunciation.yaml`.
+
+If you see `module 'torch.jit' has no attribute 'script'`, your PyTorch is
+2.16 or newer. Re-run `pip install -e ".[voice]"`, which installs a
+compatible version.
 
 Licences: Kokoro and Indic Parler-TTS are Apache 2.0 (commercial use OK).
 Deliberately not used: Coqui XTTS-v2 and Meta MMS (non-commercial
