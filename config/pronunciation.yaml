@@ -1,0 +1,19 @@
+# Respellings applied ONLY to the text sent to the voice engine. Captions and
+# the script keep the real spelling. Whole words, case-sensitive.
+#
+# This is a starter list: listen to episode 1, then add or fix entries.
+# Kokoro also accepts exact phonemes: Rama: "[Rama](/ɹˈɑːmə/)"
+en:
+  Lakshmana: "Lukshmana"
+  Dasharatha: "Dusha-rutha"
+  Valmiki: "Vaal-meeki"
+  Narada: "Naarada"
+  Tamasa: "Tumusa"
+  krauncha: "krowncha"
+  Ikshvaku: "Ikshvaaku"
+  Bharadwaja: "Bharadvaaja"
+  Vishwamitra: "Vishvaamitra"
+  Ayodhya: "Ayodhyaa"
+  Kaikeyi: "Kaikayee"
+  Hanuman: "Hunuman"
+hi: {}

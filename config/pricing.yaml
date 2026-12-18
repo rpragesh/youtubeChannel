@@ -17,6 +17,9 @@ llm:
   mock:
     default: { input: 0.0, output: 0.0 }
 
-tts: {}      # filled in at step 3 (voice)
+tts:          # USD per 1M characters; local engines are free
+  kokoro:       { per_million_chars: 0.0 }
+  indic_parler: { per_million_chars: 0.0 }
+  mock:         { per_million_chars: 0.0 }
 image: {}    # filled in at step 4 (visuals)
 video: {}    # decided 2026-12-18: no paid video generation for now

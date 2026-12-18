@@ -17,6 +17,17 @@ PROJECT_ROOT = Path(os.environ.get("RAMAYANA_HOME", Path(__file__).resolve().par
 SUPPORTED_LANGUAGES = ("en", "hi")
 LANGUAGE_NAMES = {"en": "English", "hi": "Hindi"}
 
+# (provider, voice) per language. For indic_parler the "voice" is a speaker
+# description; naming one of its trained speakers (Rohit, Divya...) keeps it steady.
+DEFAULT_TTS = {
+    "en": ("kokoro", "af_heart"),
+    "hi": (
+        "indic_parler",
+        "Rohit speaks with a deep, warm and expressive voice at a slightly slow, storytelling pace. "
+        "The recording is very clear and close-up, with no background noise.",
+    ),
+}
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -28,6 +39,13 @@ class Settings:
     output_dir: Path
     config_dir: Path
     data_dir: Path
+    tts_speed: float = 0.95
+
+    def tts_provider(self, language: str) -> str:
+        return os.getenv(f"TTS_PROVIDER_{language.upper()}", DEFAULT_TTS[language][0])
+
+    def tts_voice(self, language: str) -> str:
+        return os.getenv(f"TTS_VOICE_{language.upper()}", DEFAULT_TTS[language][1])
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -44,6 +62,7 @@ class Settings:
             output_dir=output,
             config_dir=PROJECT_ROOT / "config",
             data_dir=PROJECT_ROOT / "data",
+            tts_speed=float(os.getenv("TTS_SPEED", "0.95")),
         )
 
     def episode_dir(self, number: int, language: str) -> Path:
